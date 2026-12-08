@@ -48,6 +48,7 @@ The data in the Resource covers the "who" information about the patient: its att
 | `MIDDLE_NAME` | `VARCHAR` | middle name. | | ❌ column removed | -- |
 | `LAST_NAME` | `VARCHAR` | last name. | | ❌ column removed | `last_name` |
 | `GENDER_SOURCE_CONCEPT_ID` | `UUID` | gender concept id. | FK -> [Concept](Concept.md).ID | | -- |
+| `ETHNICITY_SOURCE_CONCEPT_ID` | `UUID` | ethnicity concept id. | FK -> [Concept](Concept.md).ID | | -- |
 | `BIRTH_DATE` | `DATE` | birth date. | | 📅 date generalised | `date_of_birth` |
 | `BIRTH_YEAR` | `BIGINT` | birth year. | | | -- |
 | `BIRTH_MONTH` | `BIGINT` | birth month. | | | -- |

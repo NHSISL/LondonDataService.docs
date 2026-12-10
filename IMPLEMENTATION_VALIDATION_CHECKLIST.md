@@ -130,7 +130,7 @@ dbt deps
 dbt test --select Postcode_Hash
 
 # 3. Deploy models
-dbt build --models Postcode_Hash
+dbt build --select Postcode_Hash Postcode_Hash_PID Postcode_Hash_Pseudo
 
 # 4. Verify new columns
 SELECT TOP 5 * FROM REFERENCE.POSTCODE_HASH

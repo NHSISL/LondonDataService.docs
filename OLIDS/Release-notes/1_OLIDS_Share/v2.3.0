@@ -1,0 +1,31 @@
+> [!NOTE]
+> The below is a summary of the changes since the previous release [v2.2.0](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/releases/tag/releases%2Fv2.2.0).
+## Summary
+
+This release focuses on enhancing data privacy and platform compatibility. The masking policies for sensitive date fields have been improved to increase data utility while maintaining privacy, and formatting inconsistencies for privileged users have been resolved. Additionally, the dbt unit test workflow has been migrated to Ubuntu, modernizing CI processes and improving platform consistency.
+
+### Improvements
+- Amend Date of Birth Masking Policies [PR: [#40](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/pull/40)]
+  > 🎯 ***Impact:*** Masking for date of birth and death fields now truncates to the month rather than using a fixed default date, improving data utility for analysis while preserving privacy. Formatting for privileged roles is no longer altered, ensuring consistency with underlying data and resolving issues with downstream systems. The warehouse selection logic was also updated to support the `nightly_filtered_test` environment.
+
+- Migrate dbt unit tests to Ubuntu [PR: [#26](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/pull/26)]
+  > 🎯 ***Impact:*** The dbt unit test workflow now runs on Ubuntu, aligning CI with modern platform standards and improving future maintainability. This change ensures better compatibility with the broader ecosystem and simplifies environment management.
+
+### Inputs
+
+This changelog was automatically produced from:
+
+- 2 Pull Requests
+- 0 Issues
+- 0 WorkItems
+- 9 Commits
+
+## Full Details
+
+Pull Requests included in this release:
+- [PR #26](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/pull/26): Migrate dbt unit tests to Ubuntu
+  - No linked issues.
+- [PR #40](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/pull/40): Amend Date of Birth Masking Policies
+  - No linked issues.
+
+[View the diff between v2.2.0 and v2.3.0](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/compare/releases%2Fv2.2.0...releases%2Fv2.3.0)

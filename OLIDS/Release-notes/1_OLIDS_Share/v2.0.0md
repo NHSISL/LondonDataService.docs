@@ -1,0 +1,25 @@
+> [!NOTE]
+> The below is a summary of the changes since the previous release [v1.9.0](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/releases/tag/releases%2Fv1.9.0).
+## Summary
+This release addresses a critical bug related to the adapter call for `recordid` macros, ensuring more reliable data handling and integration. Integration tests were also updated to verify the fix, improving overall system stability.
+
+### Bug Fixes
+- Fix adapter call for `recordid` macros to ensure correct macro processing and integration test reliability. *[PR: [#27](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/pull/27)]*
+  > 🐞 ***Fix:*** Resolves issues with macro processing that could impact data accuracy and system integration, resulting in a more stable and predictable platform.
+
+### Inputs
+
+This changelog was automatically produced from:
+
+- 1 Pull Requests
+- 0 Issues
+- 0 WorkItems
+- 3 Commits
+
+## Full Details
+
+Pull Requests included in this release:
+- [PR #27](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/pull/27): Fix adapter call for recordid macros
+  - No linked issues.
+
+[View the diff between v1.9.0 and v2.0.0](https://github.com/NHSISL/LondonDataServices.OLIDS_Share/compare/releases%2Fv1.9.0...releases%2Fv2.0.0)

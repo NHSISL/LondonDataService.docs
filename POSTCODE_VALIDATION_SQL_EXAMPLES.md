@@ -239,20 +239,9 @@ LIMIT 50;
 
 ## Performance Optimization Tips
 
-### Recommended Indexes (Snowflake)
-```sql
--- Index on format validation flag
-CREATE INDEX idx_postcode_format ON OLIDS_PID.POSTCODE_HASH(IS_VALID_UK_FORMAT);
+### Snowflake Query Optimization
 
--- Index on termination year for active/inactive filtering
-CREATE INDEX idx_postcode_termination ON OLIDS_PID.POSTCODE_HASH(POSTCODE_TERMINATION_YEAR);
-
--- Index on activation year for lifecycle analysis
-CREATE INDEX idx_postcode_activation ON OLIDS_PID.POSTCODE_HASH(POSTCODE_ACTIVATION_YEAR);
-
--- Composite index for common filter combinations
-CREATE INDEX idx_postcode_validity ON OLIDS_PID.POSTCODE_HASH(IS_VALID_UK_FORMAT, POSTCODE_TERMINATION_YEAR);
-```
+Snowflake standard tables and views do not support `CREATE INDEX`. For slow queries, inspect the query profile and evaluate optimizations on the underlying base table rather than attempting to index the share views.
 
 ## Common Patterns
 

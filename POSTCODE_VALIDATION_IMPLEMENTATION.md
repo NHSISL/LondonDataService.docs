@@ -77,7 +77,7 @@ The strict regex pattern validates that postcodes conform to the official UK pos
   - `[A-PR-UWYZ][0-9][A-HJKSTUW]` - Letter-Digit-Letter
   - `[A-PR-UWYZ][A-HK-Y][0-9][ABEHMNPRV-Y]` - 2 letters-Digit-Letter
 - Incode (positions 5-7):
-  - `[0-9][ABD-HJLNP-UW-Z]{2}` - Digit followed by 2 letters (excluding C, I, J, K, M, O, Q, S, X, Z)
+  - `[0-9][ABD-HJLNP-UW-Z]{2}` - Digit followed by 2 letters (excluding C, I, K, M, O, V)
 - Special case: `GIR0AA` - The unique GIROBANK postcode
 
 ### Postcode Existence (EXISTS_IN_UKHFD)

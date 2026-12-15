@@ -4,9 +4,10 @@ This location provides a single place to review changes across the OLIDS deliver
 
 ## Latest releases
 
-- OLIDS_Share: [v1.4.0](./1_OLIDS_Share/v1.4.0.md)
-- EMIS_OLIDS: [v2.3.0](./2_EMIS_OLIDS/v2.3.0.md)
-- OLIDS_Enrichment: [v2.3.0](./3_OLIDS_Enrichment/v2.3.0.md)
+- OLIDS_Share: [v1.4.0](./1_OLIDS_Share/v2.6.4.md)
+- EMIS_OLIDS: [v2.3.0](./2_EMIS_OLIDS/v2.6.0.md)
+- TPP_OLIDS: [v2.4.1](./3_TPP_OLIDS/v2.4.1.md)
+- OLIDS_Enrichment: [v4.2.5](./4_OLIDS_Enrichment/v4.2.5.md)
 
 ## Structure
 
@@ -14,7 +15,8 @@ Release notes are grouped by repository as OLIDS is delivered as a linked set of
 
 - **1_OLIDS_Share**: Core engine repository containing shared macros and common components.
 - **2_EMIS_OLIDS**: Dataset-specific repository containing logic to ingest, sequence, and model EMIS data into the OLIDS structure.
-- **3_OLIDS_Enrichment**: Collation repository where datasets are combined and enriched with:
+- **3_TPP_OLIDS**: Dataset-specific repository containing logic to ingest, sequence, and model TPP data into the OLIDS structure.
+- **4_OLIDS_Enrichment**: Collation repository where datasets are combined and enriched with:
 	- PDS (Personal Demographics Service) responses
 	- UPRN (Unique Property Reference Number) matches
 	- National Data Opt-Out outcomes
@@ -23,11 +25,15 @@ Release notes are grouped by repository as OLIDS is delivered as a linked set of
 flowchart LR
     id1[OLIDS_Share]
     id2[EMIS_OLIDS]
-    id3[OLIDS_Enrichment]
+    id3[TPP_OLIDS]
+    id4[OLIDS_Enrichment]
 
     id1 --> id2
     id1 --> id3
-    id2 --> id3
+    id1 --> id4
+
+    id2 --> id4
+    id3 --> id4
 ```
 
 ## Release Note Source
@@ -38,4 +44,4 @@ Where available, entries should include traceability links (for example PRs and 
 
 ## Publishing Cadence
 
-During the current UAT period, releases are expected multiple times per week as fixes are implemented.
+Releases are not published on a scheduled cadance. Instead releases are published as soon as possible upon successful completion of internal tests

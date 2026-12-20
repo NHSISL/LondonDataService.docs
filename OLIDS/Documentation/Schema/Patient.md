@@ -42,6 +42,11 @@ The data in the Resource covers the "who" information about the patient: its att
 | `REGISTERED_PRACTICE_ORGANISATION_ID` | `UUID` | registered practice id. | FK -> [Organisation](Organisation.md).ID | | -- |
 | `LOCAL_PATIENT_ID` | `VARCHAR` | The local administration system identifier for the patient | | | |
 | `NHS_NUMBER` | `VARCHAR` | NHS number. | | ❌ column removed | `nhs_number` |
+| `IS_NHS_NUMBER_POPULATED` | `BOOLEAN` | True/False: is the NHS number column populated within the published record | | | -- |
+| `IS_NHS_NUMBER_VALID_FORMAT` | `BOOLEAN` | True/False: is the NHS number a valid numeric format (trimming applied) | | | -- |
+| `IS_NHS_NUMBER_CHECKSUM_VALID` | `BOOLEAN` | True/False: is the NHS number checksum digit valid | | | -- |
+| `IS_NHS_NUMBER_LEGACY_FORMAT` | `BOOLEAN` | True/False: is the NHS number in a legacy format (i.e. pre1994) | | | -- |
+| `IS_NHS_NUMBER_LIKELY_TEST` | `BOOLEAN` | True/False: is the NHS number in a test range, or matches known test patterns<sup>2</sup> | | | -- |
 | `SK_PATIENT_ID` | `NUMBER` | sk patient id. | | ℹ️ pseudo view only | -- |
 | `TITLE` | `VARCHAR` | title. | | | `title` |
 | `FIRST_NAME` | `VARCHAR` | first name. | | ❌ column removed | `first_names` |
@@ -69,6 +74,11 @@ The data in the Resource covers the "who" information about the patient: its att
 | `LDS_TRANSFORM_DATETIME` | `TIMESTAMP_LTZ` | lds transform date time. | | | -- |
 
 1. See the [schema notes section on publisher, provider, author organisation definitions](_schema_notes.md#provider-author-publisher-organisation-id)
+
+2. `IS_NHS_NUMBER_LIKELY_TEST` returns true where either:
+
+     - NHS number is in the reserved range for test patients: in the `9nn-nnnn-nnn` range.
+     - All digits are the same
 
 ## Entity relationships
 

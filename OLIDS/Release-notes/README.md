@@ -4,10 +4,10 @@ This location provides a single place to review changes across the OLIDS deliver
 
 ## Latest releases
 
-- OLIDS_Share: [v1.4.0](./1_OLIDS_Share/v2.6.4.md)
-- EMIS_OLIDS: [v2.3.0](./2_EMIS_OLIDS/v2.6.0.md)
+- OLIDS_Share: [v2.3.0](./1_OLIDS_Share/v2.3.0.md)
+- EMIS_OLIDS: [v2.6.4](./2_EMIS_OLIDS/v2.6.4.md)
 - TPP_OLIDS: [v2.4.1](./3_TPP_OLIDS/v2.4.1.md)
-- OLIDS_Enrichment: [v4.2.5](./4_OLIDS_Enrichment/v4.2.5.md)
+- OLIDS_Enrichment: [v4.2.7](./4_OLIDS_Enrichment/v4.2.7.md)
 
 ## Structure
 

@@ -55,44 +55,43 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🔴 80279: Patients with no National Opt-out record</strong> (click to expand)</summary>
 <br>
 
-  > | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  > | :--- | :--- | :--- | :--- | :--- | :--- |
-  > | [80279](https://sd.londonhds.nhs.uk/a/tickets/80279) | 🔴 Open | `national_data_opt_out` | *n/a* | All | — |
-  > 
-  > **Description:** A number of patients exist within the `OLIDS.patient` object who do not have an associated national data opt-out record.
-  > National opt-out tracking relies on a request using the NHS number supplied by the clinical system. If this value is invalid, empty, or incomplete, tracking is not possible—and no information is currently > available in the pseudonymised `patient` object to distinguish valid NHS numbers from erroneous ones.
-  >
-  > **Resolution Plan:** Additional validation flags will be added to the `patient` object to indicate whether the supplied NHS number is complete, valid, and unlikely to be a test number.
-  >
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [80279](https://sd.londonhds.nhs.uk/a/tickets/80279) | 🔴 Open | `national_data_opt_out` | *n/a* | All | — |
 
-  > [!WARNING]
-  > **Workaround:** None currently available.
+**Description:** A number of patients exist within the `OLIDS.patient` object who do not have an associated national data opt-out record.
+National opt-out tracking relies on a request using the NHS number supplied by the clinical system. If this value is invalid, empty, or incomplete, tracking is not possible—and no information is currently > available in the pseudonymised `patient` object to distinguish valid NHS numbers from erroneous ones.
 
- 
-  ---
+**Resolution Plan:** Additional validation flags will be added to the `patient` object to indicate whether the supplied NHS number is complete, valid, and unlikely to be a test number.
 
-  [↑ Back to top](#olids-known-issues)
+> [!WARNING]
+> **Workaround:** None currently available.
+
+ ---
+
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
+
 
 <details id="77864">
 <summary><strong>🔴 77864: Multiple PERSON_IDs with the same SK_PATIENT_ID</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | [77864](https://sd.londonhds.nhs.uk/a/tickets/77864) | 🔴 Open | `person`, `patient` | `person.id`, `patient.sk_patient_id` | All | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [77864](https://sd.londonhds.nhs.uk/a/tickets/77864) | 🔴 Open | `person`, `patient` | `person.id`, `patient.sk_patient_id` | All | — |
 
-  The `sk_patient_id` is keyed against the supplied NHS number from the patient record, whereas `person.id` is a resolved person from PDS searches. Consequently, two or more distinct patient records—each with a different `patient.sk_patient_id`—can match to the same `person.id`.
+The `sk_patient_id` is keyed against the supplied NHS number from the patient record, whereas `person.id` is a resolved person from PDS searches. Consequently, two or more distinct patient records—each with a different `patient.sk_patient_id`—can match to the same `person.id`.
 
-  Additionally, patient records exist within supplier datasets that are not flagged as test cases, even though their NHS numbers and patient names strongly indicate they are test patients. These test NHS numbers can link to the same resolved or unresolved `person.id` when different test patients share similar attributes.
+Additionally, patient records exist within supplier datasets that are not flagged as test cases, even though their NHS numbers and patient names strongly indicate they are test patients. These test NHS numbers can link to the same resolved or unresolved `person.id` when different test patients share similar attributes.
 
-  > [!WARNING]
-  > **Workaround:** None currently available.
+> [!WARNING]
+> **Workaround:** None currently available.
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 
@@ -100,18 +99,18 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🔴 75250: Not all PATIENT_ADDRESS postcodes have a related LSOA (pseudonymised)</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | [75250](https://sd.londonhds.nhs.uk/a/tickets/75250) | 🔴 Open | `patient_address`, `patient_uprn` | `patient_address.postcode` | All | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [75250](https://sd.londonhds.nhs.uk/a/tickets/75250) | 🔴 Open | `patient_address`, `patient_uprn` | `patient_address.postcode` | All | — |
 
-  A large number of patients have been identified without a Lower Super Output Area (LSOA). It is currently not possible to determine whether this is caused by incomplete or invalid postcode information in the supplied data.
+A large number of patients have been identified without a Lower Super Output Area (LSOA). It is currently not possible to determine whether this is caused by incomplete or invalid postcode information in the supplied data.
 
-  > [!WARNING]
-  > **Workaround:** None currently available.
+> [!WARNING]
+> **Workaround:** None currently available.
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 
@@ -119,18 +118,18 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🔴 73984: PDS responses produce updated addresses for deducted patients</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | [73984](https://sd.londonhds.nhs.uk/a/tickets/73984) | 🔴 Open | `person` | Multiple address fields | All | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [73984](https://sd.londonhds.nhs.uk/a/tickets/73984) | 🔴 Open | `person` | Multiple address fields | All | — |
 
-  The London Data Service (LDS) initiates a PDS trace for all patient records extracted from publishers, including patients who were deducted some time ago. Because PDS can only return a current-state response, a bulk extract containing historically deducted patients will trigger a PDS request that overwrites their record with their **current** address—which may differ from the address known to the publisher at the time of deduction.
+The London Data Service (LDS) initiates a PDS trace for all patient records extracted from publishers, including patients who were deducted some time ago. Because PDS can only return a current-state response, a bulk extract containing historically deducted patients will trigger a PDS request that overwrites their record with their **current** address—which may differ from the address known to the publisher at the time of deduction.
 
-  > [!TIP]
-  > **Workaround:** Query the address fields in `patient_address` rather than the PDS response address fields in `person` to restrict results to addresses known by the publishers.
+> [!TIP]
+> **Workaround:** Query the address fields in `patient_address` rather than the PDS response address fields in `person` to restrict results to addresses known by the publishers.
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 
@@ -140,18 +139,18 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🟡 75269: PERSON.LDS_IS_DELETED set to true even though related patient is not deleted</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | [75269](https://sd.londonhds.nhs.uk/a/tickets/75269) | 🟡 Resolved pending release | `person`, `patient` | `person.lds_is_deleted`, `patient.lds_is_deleted` | All | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [75269](https://sd.londonhds.nhs.uk/a/tickets/75269) | 🟡 Resolved pending release | `person`, `patient` | `person.lds_is_deleted`, `patient.lds_is_deleted` | All | — |
 
-  The deleted status of a `person` entity inherits the deleted status of the most recently arriving related `patient` record. When two or more patient records link to the same person, a deleted patient record arriving later will mark the `person` as deleted even though another related patient remains active.
+The deleted status of a `person` entity inherits the deleted status of the most recently arriving related `patient` record. When two or more patient records link to the same person, a deleted patient record arriving later will mark the `person` as deleted even though another related patient remains active.
 
-  > [!TIP]
-  > **Workaround:** Ignore `person.lds_is_deleted`. Instead, evaluate the minimum value of `patient.lds_is_deleted` (`MIN(patient.lds_is_deleted)`) across all related patient records.
+> [!TIP]
+> **Workaround:** Ignore `person.lds_is_deleted`. Instead, evaluate the minimum value of `patient.lds_is_deleted` (`MIN(patient.lds_is_deleted)`) across all related patient records.
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 
@@ -159,22 +158,22 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🟡 75220: Opt-out table does not include PDS responses</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | [75220](https://sd.londonhds.nhs.uk/a/tickets/75220) | 🟡 Resolved pending release | `person`, `patient_opt_out` | `patient_address.postcode` | All | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [75220](https://sd.londonhds.nhs.uk/a/tickets/75220) | 🟡 Resolved pending release | `person`, `patient_opt_out` | `patient_address.postcode` | All | — |
 
-  The `patient_opt_out` table is missing patient records that should exist with valid NHS numbers. Performing an anti-join between `patient_opt_out` and `person` for the South East London (SEL) region shows roughly 35,000 patients present in `person` who are absent from `patient_opt_out`.
+The `patient_opt_out` table is missing patient records that should exist with valid NHS numbers. Performing an anti-join between `patient_opt_out` and `person` for the South East London (SEL) region shows roughly 35,000 patients present in `person` who are absent from `patient_opt_out`.
 
-  **Root Cause:** When a GP patient record contains NHS Number A, a PDS trace may resolve and return NHS Number B. National Data Opt-Out processing currently only checks NHS numbers supplied directly via GP records (NHS Number A) and omits distinct NHS numbers returned via PDS responses (NHS Number B).
+**Root Cause:** When a GP patient record contains NHS Number A, a PDS trace may resolve and return NHS Number B. National Data Opt-Out processing currently only checks NHS numbers supplied directly via GP records (NHS Number A) and omits distinct NHS numbers returned via PDS responses (NHS Number B).
 
-  > [!WARNING]
-  > **Workaround:** None currently available.
+> [!WARNING]
+> **Workaround:** None currently available.
 
-  **Resolution Plan:** The opt-out tracking model will be expanded to include PDS responses as a source so that the complete set of NHS numbers is evaluated.
+**Resolution Plan:** The opt-out tracking model will be expanded to include PDS responses as a source so that the complete set of NHS numbers is evaluated.
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 
@@ -193,23 +192,23 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🔵 73481: Unable to deduplicate EMIS GP2GP record shares</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | [73481](https://sd.londonhds.nhs.uk/a/tickets/73481) | 🔵 Change request | All tables | All | EMIS | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [73481](https://sd.londonhds.nhs.uk/a/tickets/73481) | 🔵 Change request | All tables | All | EMIS | — |
 
-  South East London requires a reliable method to deduplicate records following a GP-to-GP (GP2GP) transfer. When a patient transfers from Practice A to Practice B, their observations and medications are cloned into Practice B's system. If both practices publish to the same subscriber, identical events appear from both publishers with little to distinguish them.
+South East London requires a reliable method to deduplicate records following a GP-to-GP (GP2GP) transfer. When a patient transfers from Practice A to Practice B, their observations and medications are cloned into Practice B's system. If both practices publish to the same subscriber, identical events appear from both publishers with little to distinguish them.
 
-  While `source_extraction_date` can be used to prioritise the most recently extracted record, this becomes unreliable if the previous practice undergoes a bulk re-extraction (`rebulk`) that includes the departed patient—giving the older copy a newer extraction timestamp than the current practice's records.
+While `source_extraction_date` can be used to prioritise the most recently extracted record, this becomes unreliable if the previous practice undergoes a bulk re-extraction (`rebulk`) that includes the departed patient—giving the older copy a newer extraction timestamp than the current practice's records.
 
-  > [!TIP]
-  > **Workaround:** Deduplicate EMIS GP2GP records on `(clinical_code, patient, effective_date)` using one of two approaches:
-  >
-  > - **Simple method:** Prioritise the row with the most recent `source_extraction_date`.
-  > - **Complex method:** Join to `episode_of_care` and prioritise either the **arriving record** (publisher with the most recent patient registration date) or the **departing record** (publisher with the earliest patient registration date).
+> [!TIP]
+> **Workaround:** Deduplicate EMIS GP2GP records on `(clinical_code, patient, effective_date)` using one of two approaches:
+>
+> - **Simple method:** Prioritise the row with the most recent `source_extraction_date`.
+> - **Complex method:** Join to `episode_of_care` and prioritise either the **arriving record** (publisher with the most recent patient registration date) or the **departing record** (publisher with the earliest patient registration date).
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 
@@ -218,25 +217,25 @@ This document tracks confirmed data transformation issues, data supplier issues,
 <summary><strong>🔵 tpp-scr: TPP shared care records included in GP extracts</strong> (click to expand)</summary>
 <br>
 
-  | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
-  | :--- | :--- | :--- | :--- | :--- | :--- |
-  | *Pending* | 🔵 Change request | All tables | All | TPP | — |
+| Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| *Pending* | 🔵 Change request | All tables | All | TPP | — |
 
-  LDS extracts from TPP systems include **all** shared care records—records authored by one controller and made visible to another controller, which then publishes them to LDS.
+LDS extracts from TPP systems include **all** shared care records—records authored by one controller and made visible to another controller, which then publishes them to LDS.
 
-  TPP distinguishes these records using two organisation fields across most tables:
+TPP distinguishes these records using two organisation fields across most tables:
 
-  - `author_organisation_id`: The organisation that originally created the record.
-  - `publisher_organisation_id`: The organisation that has visibility of the record and published it to LDS.
+- `author_organisation_id`: The organisation that originally created the record.
+- `publisher_organisation_id`: The organisation that has visibility of the record and published it to LDS.
 
-  For locally authored records, both IDs match. However, TPP supports patient transfers outside the national GP2GP framework by making departing patients' records visible to the receiving practice. When LDS extracts from both practices, duplicate records are ingested from both the former and current practices.
+For locally authored records, both IDs match. However, TPP supports patient transfers outside the national GP2GP framework by making departing patients' records visible to the receiving practice. When LDS extracts from both practices, duplicate records are ingested from both the former and current practices.
 
-  > [!TIP]
-  > **Workaround:** Exclude shared care records by filtering your queries to rows where `author_organisation_id = publisher_organisation_id`.
+> [!TIP]
+> **Workaround:** Exclude shared care records by filtering your queries to rows where `author_organisation_id = publisher_organisation_id`.
 
-  ---
+---
 
-  [↑ Back to top](#olids-known-issues)
+[↑ Back to top](#olids-known-issues)
 </details>
 <br>
 

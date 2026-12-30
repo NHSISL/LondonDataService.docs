@@ -1,14 +1,17 @@
-# EMIS Source Data specifications
+# Source data
 
-| EMIS Version | London Data Engine Version | Notes |
-| --- | ---- | ---- |
-| v5.0 - v8.1 | n/a | Not used by Data Engine, or used during build phase only |
-| v8.2 | v1 | First version of live data consumed by service |
+Information about the source data supplied to the London Data Service (LDS), which is transformed into the One London Integrated Data Set (OLIDS).
 
-## Overview
+## Start here
 
-This section provides information about the source specifications supplied to the London Data Engine, which are transformed into the One London Integrated Data Set (OLIDS).
+[Supported source systems](supported-source-systems.md) sets out which GP clinical systems are in scope, the status of each, and how a new one can be added.
 
-Articles will include the source specifications for each source datasets, as they are supplied by the data publisher or data supplier.
+## Source specifications
 
-We will also update articles defining the source-to-OLIDS mappings for end-users to understand how source data is transformed into the output OLIDS schema.
+| Source system | Specification | Source-to-OLIDS mapping |
+| --- | --- | --- |
+| EMIS Web (Optum) | [optum-emis/](optum-emis/) | [EMIS to OLIDS](../Source-transforms/EMIS-to-OLIDS-mapping.md) |
+| TPP SystmOne | Not yet published here | Not yet published here |
+| Medicus | [Medicus bulk extract schema](https://build.medicus.health/bulk-data-extracts/schema/) (external) | Not yet published |
+
+Specifications are those supplied by the data publisher or supplier. Mappings describe how source data is transformed into the OLIDS schema, and will be added as they are written.

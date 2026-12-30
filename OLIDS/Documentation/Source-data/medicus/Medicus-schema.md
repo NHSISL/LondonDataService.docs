@@ -4,6 +4,41 @@ This is a condensed reference in our own words, the original reference material 
 
 Last updated: 30th December 2026
 
+Contents:
+
+- [Medicus bulk extract: schema](#medicus-bulk-extract-schema)
+  - [Files and format](#files-and-format)
+  - [Delta behaviour](#delta-behaviour)
+  - [Common conventions](#common-conventions)
+  - [Identifiable data: columns to tag](#identifiable-data-columns-to-tag)
+    - [Patient data](#patient-data)
+    - [Staff data: excluded](#staff-data-excluded)
+  - [patient](#patient)
+  - [patient-registration](#patient-registration)
+  - [coded-entry](#coded-entry)
+  - [prescription](#prescription)
+  - [prescription-issue](#prescription-issue)
+  - [outbound-referral](#outbound-referral)
+  - [appointment](#appointment)
+  - [appointment-practitioner](#appointment-practitioner)
+  - [appointment-container](#appointment-container)
+  - [appointment-service](#appointment-service)
+  - [appointment-type](#appointment-type)
+  - [site](#site)
+  - [room](#room)
+  - [clinical-case](#clinical-case)
+  - [clinical-case-type](#clinical-case-type)
+  - [encounter](#encounter)
+  - [staff](#staff)
+  - [staff-professional-identifier](#staff-professional-identifier)
+  - [job-role](#job-role)
+  - [job-role-assignment](#job-role-assignment)
+  - [team](#team)
+  - [team-membership](#team-membership)
+  - [commissioned-service](#commissioned-service)
+  - [scheduled-activity](#scheduled-activity)
+
+
 ## Files and format
 
 - One run gives one ZIP, with one CSV per table named `{odsCode}-<table>.csv`.
@@ -26,6 +61,59 @@ Last updated: 30th December 2026
 - Dates are `YYYY-MM-DD`, date-times `YYYY-MM-DD HH:MM:SS`, times `HH:MM:SS`.
 - **Practitioner identifier types:** `medicus-staff-id`, `medicus-referral-provider-practitioner-id`, `gb-nhs-gp-connect-practitioner-id`, `gb-gmc-number`, `gb-gphc-number`, `gb-hcpc-number`, `gb-nmc-pin`, `sds-user-id`.
 - **Organisation identifier types:** `medicus-tenant-id`, `nhs-england-ods-code`, `third-party-system-organisation-id`, `unknown-identifier-type`.
+
+## Identifiable data: columns to tag
+
+Apply tags to these columns wherever the source data is held, including raw and sequenced tables. This is based on the column descriptions; no data has been profiled.
+
+### Patient data
+
+| Table | Column | Category | Status | Note |
+|---|---|---|---|---|
+| `patient` | `nhs_number` | NHS number | Tag |  |
+| `patient` | `official_given_name` | Name | Tag |  |
+| `patient` | `official_family_name` | Name | Tag |  |
+| `patient` | `preferred_given_name` | Name | Tag |  |
+| `patient` | `official_name_prefix` | Name | To be confirmed | Titles alone are not sensitive, but any part of a fully identifiable name should be tagged |
+| `patient` | `date_of_birth` | Date of birth | Tag |  |
+| `patient` | `date_of_death` | Date of death | Tag |  |
+| `patient` | `home_address_line_1` | Address | Tag |  |
+| `patient` | `home_address_line_2` | Address | Tag |  |
+| `patient` | `home_address_line_3` | Address | Tag |  |
+| `patient` | `home_address_locality` | Address | Tag |  |
+| `patient` | `home_address_administrative_area` | Address | Tag | Part of the address. Some areas may be small enough (smaller than an LSOA) to locate an individual |
+| `patient` | `home_address_postal_code` | Postcode | Tag |  |
+| `patient` | `communication_email_address` | Contact detail | Tag |  |
+| `patient` | `communication_home_phone_number` | Contact detail | Tag |  |
+| `patient` | `communication_mobile_phone_number` | Contact detail | Tag |  |
+| `patient` | `guernsey_social_insurance_number` | National identifier | Tag |  |
+| `prescription` | `dosage_instruction` | Free text | To be confirmed | Leaning towards tagging, as free text |
+| `encounter` | `location_name` | Location | To be confirmed | Could describe a patient's home or a residential home |
+
+Considered and not tagged: `patient.home_address_country`, `patient.id`, and `outbound-referral.unique_booking_reference_number` (only usable with access to e-RS, which as far as we know is not publicly accessible).
+
+### Staff data: excluded
+
+Staff are not pseudonymised or anonymised in the system, so these columns are left untagged.
+
+| Table | Column | Content |
+|---|---|---|
+| `patient` | `named_gp_name` | Staff name, not patient data |
+| `patient` | `named_gp_identifier_value` | Staff identifier, usually GMC |
+| `staff` | `name` | Staff name |
+| `staff-professional-identifier` | `value` | Professional registration number |
+| `coded-entry` | `practitioner_name` | Staff or external clinician name |
+| `coded-entry` | `practitioner_identifier_value` | Professional or system identifier |
+| `prescription` | `authorised_by_practitioner_name` | Staff name |
+| `prescription` | `authorised_by_practitioner_identifier_value` | Professional or system identifier |
+| `prescription-issue` | `issued_by_practitioner_name` | Staff name |
+| `prescription-issue` | `issued_by_practitioner_identifier_value` | Professional or system identifier |
+| `outbound-referral` | `referred_to_practitioner_name` | Clinician name |
+| `outbound-referral` | `referred_to_practitioner_identifier_value` | Professional identifier |
+| `appointment-practitioner` | `practitioner_name` | Staff name |
+| `appointment-practitioner` | `practitioner_identifier_value` | Professional or system identifier |
+| `encounter` | `responsible_practitioner_name` | Staff name |
+| `encounter` | `responsible_practitioner_identifier_value` | Professional or system identifier |
 
 ## patient
 

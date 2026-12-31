@@ -1,9 +1,9 @@
-# Patient_Age_Flags
-
-- [Patient\_Age\_Flags](#patient_age_flags)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
+---
+title: Patient_Age_Flags
+description: Flags that show whether a patient is in an age range, for use where the date of birth is masked.
+sidebar:
+  order: 7
+---
 
 ## Overview
 

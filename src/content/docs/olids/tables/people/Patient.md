@@ -1,10 +1,9 @@
-# Patient
-
-- [Patient](#patient)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Patient
+description: A person as registered, or receiving care, at one provider. One person can have several patient records.
+sidebar:
+  order: 2
+---
 
 ## Overview
 
@@ -36,10 +35,10 @@ The data in the Resource covers the "who" information about the patient: its att
 | `ID` | `UUID` | id. | PK | | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | lds record id. | | | -- |
 | `PERSON_ID` | `UUID` | linked person id. | FK -> [Person](Person.md).ID | | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | organisation id of the record publisher<sup>1</sup>. | FK -> [Organisation](Organisation.md).ID | | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | organisation id of the care provider<sup>1</sup>. | FK -> [Organisation](Organisation.md).ID | | -- |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | organisation id record author<sup>1</sup>. | FK -> [Organisation](Organisation.md).ID | | -- |
-| `REGISTERED_PRACTICE_ORGANISATION_ID` | `UUID` | registered practice id. | FK -> [Organisation](Organisation.md).ID | | -- |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | organisation id of the record publisher<sup>1</sup>. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | organisation id of the care provider<sup>1</sup>. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | -- |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | organisation id record author<sup>1</sup>. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | -- |
+| `REGISTERED_PRACTICE_ORGANISATION_ID` | `UUID` | registered practice id. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | -- |
 | `LOCAL_PATIENT_ID` | `VARCHAR` | The local administration system identifier for the patient | | | |
 | `NHS_NUMBER` | `VARCHAR` | NHS number. | | ❌ column removed | `nhs_number` |
 | `IS_NHS_NUMBER_POPULATED` | `BOOLEAN` | True/False: is the NHS number column populated within the published record | | | -- |
@@ -52,8 +51,8 @@ The data in the Resource covers the "who" information about the patient: its att
 | `FIRST_NAME` | `VARCHAR` | first name. | | ❌ column removed | `first_names` |
 | `MIDDLE_NAME` | `VARCHAR` | middle name. | | ❌ column removed | -- |
 | `LAST_NAME` | `VARCHAR` | last name. | | ❌ column removed | `last_name` |
-| `GENDER_SOURCE_CONCEPT_ID` | `UUID` | gender concept id. | FK -> [Concept](Concept.md).ID | | -- |
-| `ETHNICITY_SOURCE_CONCEPT_ID` | `UUID` | ethnicity concept id. | FK -> [Concept](Concept.md).ID | | -- |
+| `GENDER_SOURCE_CONCEPT_ID` | `UUID` | gender concept id. | FK -> [Concept](../codes/Concept.md).ID | | -- |
+| `ETHNICITY_SOURCE_CONCEPT_ID` | `UUID` | ethnicity concept id. | FK -> [Concept](../codes/Concept.md).ID | | -- |
 | `BIRTH_DATE` | `DATE` | birth date. | | 📅 date generalised | `date_of_birth` |
 | `BIRTH_YEAR` | `BIGINT` | birth year. | | | -- |
 | `BIRTH_MONTH` | `BIGINT` | birth month. | | | -- |
@@ -73,7 +72,7 @@ The data in the Resource covers the "who" information about the patient: its att
 | `LDS_SOURCE_DATASET` | `VARCHAR` | The name of the source dataset (or system) that the record is obtained from | - | -- | - |
 | `LDS_TRANSFORM_DATETIME` | `TIMESTAMP_LTZ` | lds transform date time. | | | -- |
 
-1. See the [schema notes section on publisher, provider, author organisation definitions](_schema_notes.md#provider-author-publisher-organisation-id)
+1. See the [schema notes section on publisher, provider, author organisation definitions](../how-to-read-the-tables.md#provider-author-publisher-organisation-id)
 
 2. `IS_NHS_NUMBER_LIKELY_TEST` returns true where either:
 
@@ -88,10 +87,10 @@ The data in the Resource covers the "who" information about the patient: its att
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
 | [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | REGISTERED_PRACTICE_ORGANISATION_ID | ID | |
-| [Concept](Concept.md) | FK | GENDER_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | REGISTERED_PRACTICE_ORGANISATION_ID | ID | |
+| [Concept](../codes/Concept.md) | FK | GENDER_SOURCE_CONCEPT_ID | CONCEPT_ID | |
 
 ## Notes

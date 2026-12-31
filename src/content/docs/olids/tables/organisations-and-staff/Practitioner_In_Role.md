@@ -1,10 +1,9 @@
-# Practitioner_In_Role
-
-- [Practitioner\_In\_Role](#practitioner_in_role)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Practitioner_In_Role
+description: The role a practitioner holds at an organisation.
+sidebar:
+  order: 5
+---
 
 ## Overview
 

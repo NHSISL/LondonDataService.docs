@@ -1,9 +1,9 @@
-# Concept
-
-- [Concept](#concept)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
+---
+title: Concept
+description: The codes that other OLIDS tables refer to.
+sidebar:
+  order: 1
+---
 
 ## Overview
 

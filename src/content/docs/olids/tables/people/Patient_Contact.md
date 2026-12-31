@@ -1,10 +1,9 @@
-# Patient_Contact
-
-- [Patient\_Contact](#patient_contact)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Patient_Contact
+description: A patient's contact details.
+sidebar:
+  order: 5
+---
 
 ## Overview
 
@@ -23,7 +22,7 @@ A Patient may have multiple ways to be contacted with different uses or applicab
 | `PUBLISHER_ORGANISATION_ID` | `UUID` | organisation id publisher. | | | `organization_id` |
 | `PROVIDER_ORGANISATION_ID` | `UUID` | organisation id provider. | | | `organization_id` |
 | `AUTHOR_ORGANISATION_ID` | `UUID` | organisation id author. | | | `organization_id` |
-| `CONTACT_TYPE_SOURCE_CONCEPT_ID` | `UUID` | contact type concept id. | FK -> [Concept](Concept.md).ID | | `type_concept_id` |
+| `CONTACT_TYPE_SOURCE_CONCEPT_ID` | `UUID` | contact type concept id. | FK -> [Concept](../codes/Concept.md).ID | | `type_concept_id` |
 | `VALUE` | `VARCHAR` | value. | available in PID views only | ❌ column removed | `value` |
 | `START_DATE` | `DATE` | start date. | | | `start_date` |
 | `END_DATE` | `DATE` | end date. | | | `end_date` |
@@ -42,9 +41,9 @@ A Patient may have multiple ways to be contacted with different uses or applicab
 | --- | --- | --- | --- | --- |
 | [Patient](Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](Concept.md) | FK | CONTACT_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Concept](../codes/Concept.md) | FK | CONTACT_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
 
 ## Notes

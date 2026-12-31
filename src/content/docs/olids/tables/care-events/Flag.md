@@ -1,8 +1,9 @@
-# Flag
-
-- [Flag](#flag)
-  - [Overview](#overview)
-  - [Columns](#columns)
+---
+title: Flag
+description: A warning or notification shown to people involved in the care of a patient.
+sidebar:
+  order: 10
+---
 
 ## Overview
 
@@ -37,11 +38,11 @@ Examples of Patient related issues that might appear in flags:
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | Unique business identifier for the entity. | PK | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | lds record id. | | -- |
-| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | `patient_id` |
-| `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id). | FK -> [Organisation](Organisation.md).ID | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
+| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](../people/Patient.md).ID | `patient_id` |
+| `PERSON_ID` | `UUID` | person id. | FK -> [Person](../people/Person.md).ID | `person_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id). | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
 | `EFFECTIVE_DATE` | `DATE` | The date at which the flag was considered effective from | | -- |
 | `EXPIRED_DATE` | `DATE` | The date at which the flag will no longer apply | | -- |
 | `IS_ACTIVE` | `BOOLEAN` | True/False is the flag active | | -- |

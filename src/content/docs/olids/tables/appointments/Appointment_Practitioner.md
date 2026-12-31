@@ -1,11 +1,9 @@
-# Appointment_Practitioner
-
-- [Appointment\_Practitioner](#appointment_practitioner)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationship](#entity-relationship)
-  - [Related tables](#related-tables)
-  - [Notes](#notes)
+---
+title: Appointment_Practitioner
+description: The practitioners who take part in an appointment.
+sidebar:
+  order: 2
+---
 
 ## Overview
 
@@ -25,13 +23,13 @@ List of practitioner participants involved in an appointment.
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | unique and consistent identifier for the entity | PK | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | A unique identifier denoting the originating base-record prior to transform. | | -- |
-| `PATIENT_ID` | `UUID` | linked patient identifier | FK -> [Patient](Patient.md).ID | -- |
-| `PERSON_ID` | `UUID` | linked person identifier | FK -> [Person](Person.md).ID | -- |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
+| `PATIENT_ID` | `UUID` | linked patient identifier | FK -> [Patient](../people/Patient.md).ID | -- |
+| `PERSON_ID` | `UUID` | linked person identifier | FK -> [Person](../people/Person.md).ID | -- |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
 | `APPOINTMENT_ID` | `UUID` | linked appointment id. | FK -> [Appointment](Appointment.md).ID | -- |
-| `PRACTITIONER_ID` | `UUID` | linked practitioner id. | FK -> [Practitioner](Practitioner.md).ID | `practitioner_id` |
+| `PRACTITIONER_ID` | `UUID` | linked practitioner id. | FK -> [Practitioner](../organisations-and-staff/Practitioner.md).ID | `practitioner_id` |
 | `LDS_SOURCE_RECORD_ID_PRACTITIONER` | `UUID` | A unique identifier denoting the originating base-record prior to transform. | | -- |
 | `LDS_IS_DELETED` | `BOOLEAN` | standardised representation of soft-deletes. | | -- |
 | `PUBLISHER_ORGANISATION_CODE` | `VARCHAR` | The Organisation Data Service (ODS) code of the organisation who, acting as the data controller, publishes the data | | `organization_id` |
@@ -63,20 +61,20 @@ erDiagram
 
 | Related Table                   | Relationship Type | Local Key                 | Related Key | Notes |
 | ------------------------------- | ----------------- | ------------------------- | ----------- | ----- |
-| [Practitioner](Practitioner.md) | FK                | PRACTITIONER_ID           | ID          |       |
+| [Practitioner](../organisations-and-staff/Practitioner.md) | FK                | PRACTITIONER_ID           | ID          |       |
 | [Appointment](Appointment.md)   | FK                | APPOINTMENT_ID            | ID          |       |
-| [Patient](Patient.md)           | FK                | PATIENT_ID                | ID          |       |
-| [Person](Person.md)             | FK                | PERSON_ID                 | ID          |       |
-| [Organisation](Organisation.md) | FK                | PUBLISHER_ORGANISATION_ID | ID          |       |
-| [Organisation](Organisation.md) | FK                | PROVIDER_ORGANISATION_ID  | ID          |       |
-| [Organisation](Organisation.md) | FK                | AUTHOR_ORGANISATION_ID    | ID          |       |
+| [Patient](../people/Patient.md)           | FK                | PATIENT_ID                | ID          |       |
+| [Person](../people/Person.md)             | FK                | PERSON_ID                 | ID          |       |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK                | PUBLISHER_ORGANISATION_ID | ID          |       |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK                | PROVIDER_ORGANISATION_ID  | ID          |       |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK                | AUTHOR_ORGANISATION_ID    | ID          |       |
 
 ## Related tables
 
-- [Practitioner](Practitioner.md)
+- [Practitioner](../organisations-and-staff/Practitioner.md)
 - [Appointment](Appointment.md)
-- [Patient](Patient.md)
-- [Person](Person.md)
-- [Organisation](Organisation.md)
+- [Patient](../people/Patient.md)
+- [Person](../people/Person.md)
+- [Organisation](../organisations-and-staff/Organisation.md)
 
 ## Notes

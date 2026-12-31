@@ -1,11 +1,9 @@
-# Appointment
-
-- [Appointment](#appointment)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationships](#entity-relationships)
-  - [Notes](#notes)
-    - [Appointments for historical deducted patients](#appointments-for-historical-deducted-patients)
+---
+title: Appointment
+description: A booking for a healthcare event on a specific date and time.
+sidebar:
+  order: 1
+---
 
 ## Overview
 
@@ -27,18 +25,18 @@ This definition takes the concepts of appointments in a clinical setting and als
 | --- | --- | --- | --- | --- | --- |
 | `ID` | `VARCHAR` | id. | PK | | `id` |
 | `LDS_SOURCE_RECORD_ID` | `VARCHAR` | lds record id. |  | | -- |
-| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | | `patient_id` |
-| `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id). | FK -> [Organisation](Organisation.md).ID | | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | | `organization_id` |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | | -- |
-| `SLOT_ID` | `UUID` | linked identifier for the slot | <not yet linked> | | -- |
-| `PRACTITIONER_IN_ROLE_ID` | `UUID` | practitioner in role id. | FK -> [Practitioner_In_Role](Practitioner_In_Role.md).ID | | `practitioner_id` |
+| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](../people/Patient.md).ID | | `patient_id` |
+| `PERSON_ID` | `UUID` | person id. | FK -> [Person](../people/Person.md).ID | | `person_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id). | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | | -- |
+| `SLOT_ID` | `UUID` | linked identifier for the slot | \<not yet linked> | | -- |
+| `PRACTITIONER_IN_ROLE_ID` | `UUID` | practitioner in role id. | FK -> [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md).ID | | `practitioner_id` |
 | `SCHEDULE_ID` | `UUID` | schedule id. | FK -> [Schedule](Schedule.md).ID | | `schedule_id` |
 | `START_DATE` | `TIMESTAMP` | start date. | | | `start_date` |
 | `PLANNED_DURATION_MINS` | `NUMBER` | planned duration. | | | `planned_duration` |
 | `ACTUAL_DURATION_MINS` | `NUMBER` | actual duration. | | | `actual_duration` |
-| `APPOINTMENT_STATUS_SOURCE_CONCEPT_ID` | `UUID` | appointment status concept id. | FK -> [CONCEPT](concept.md).ID| | `appointment_status_concept_id` |
+| `APPOINTMENT_STATUS_SOURCE_CONCEPT_ID` | `UUID` | appointment status concept id. | FK -> [CONCEPT](../codes/Concept.md).ID| | `appointment_status_concept_id` |
 | `PATIENT_WAIT_MINS` | `NUMBER` | patient wait. | | | `patient_wait` |
 | `PATIENT_DELAY_MINS` | `NUMBER` | patient delay. | | | `patient_delay` |
 | `DATETIME_BOOKED` | `TIMESTAMP_NTZ` | date time booked. | | | -- |
@@ -49,8 +47,8 @@ This definition takes the concepts of appointments in a clinical setting and als
 | `AGE_AT_EVENT` | `NUMBER` | patient age, in whole years, at date of event. | | | -- |
 | `AGE_AT_EVENT_BABY` | `NUMBER` | patient age, in categorised groups for ages under 1 year, at date of event. NULL where patient is over 1 years old. | | | -- |
 | `AGE_AT_EVENT_NEONATE` | `NUMBER` | patient age, in days under 27 days old, at date of event. NULL where patient is over 27 days old. | | | -- |
-| `BOOKING_METHOD_SOURCE_CONCEPT_ID` | `UUID` | booking method concept id. | FK -> [CONCEPT](concept.md).ID| | -- |
-| `CONTACT_MODE_SOURCE_CONCEPT_ID` | `UUID` | contact mode concept id. | FK -> [CONCEPT](concept.md).ID| | -- |
+| `BOOKING_METHOD_SOURCE_CONCEPT_ID` | `UUID` | booking method concept id. | FK -> [CONCEPT](../codes/Concept.md).ID| | -- |
+| `CONTACT_MODE_SOURCE_CONCEPT_ID` | `UUID` | contact mode concept id. | FK -> [CONCEPT](../codes/Concept.md).ID| | -- |
 | `IS_BLOCKED` | `BOOLEAN` | is blocked. | | | -- |
 | `NATIONAL_SLOT_CATEGORY_NAME` | `VARCHAR` | national slot category name. | | | -- |
 | `CONTEXT_TYPE` | `VARCHAR` | context type. | | | -- |
@@ -93,13 +91,13 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Organisation](Organisation.md) | Join | LDS_BUSINESS_ID_ORGANISATION | ID | |
-| [Patient](Patient.md) | Join | LDS_BUSINESS_ID_PATIENT | ID | |
-| [Patient_Person](Patient_Person.md) | Join | LDS_BUSINESS_ID_PATIENT | PATIENT_ID | |
-| [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Patient](Patient.md) | FK | PATIENT_ID | ID | |
-| [Practitioner_In_Role](Practitioner_In_Role.md) | FK | PRACTITIONER_IN_ROLE_ID | ID | |
-| [Organisation](Organisation.md) | FK | ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | Join | LDS_BUSINESS_ID_ORGANISATION | ID | |
+| [Patient](../people/Patient.md) | Join | LDS_BUSINESS_ID_PATIENT | ID | |
+| [Patient_Person](../people/Patient_Person.md) | Join | LDS_BUSINESS_ID_PATIENT | PATIENT_ID | |
+| [Person](../people/Person.md) | FK | PERSON_ID | ID | |
+| [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
+| [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md) | FK | PRACTITIONER_IN_ROLE_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | ORGANISATION_ID | ID | |
 | [Schedule](Schedule.md) | FK | SCHEDULE_ID | ID | |
 
 ## Notes

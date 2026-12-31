@@ -1,6 +1,13 @@
-# OLIDS Database Diagram
+---
+title: Database diagram
+description: Diagrams of how the OLIDS tables join to each other.
+sidebar:
+  order: 3
+# Leaves out the list of headings, to give the diagrams more room.
+tableOfContents: false
+---
 
-This page consolidates the foreign-key relationships documented across the schema markdown files in this folder.
+This page consolidates the foreign-key relationships documented on the table pages. The diagrams are large, so zoom in to read them, or use the smaller diagram on each table's page.
 
 > [!NOTE]
 > The diagrams below are derived from the documented `PK/FK` columns in each table page. They reflect the current documentation, including indicative relationships where the source pages note that optionality is still being clarified.
@@ -144,6 +151,6 @@ erDiagram
 
 ## Notes
 
-- [Flag](Flag.md) is not shown because its schema page does not yet document columns or foreign-key relationships.
-- [National_Data_Opt_Out](National_Data_Opt_Out.md) links to [Patient](Patient.md) through alternate patient keys (`SK_PATIENT_ID` or `NHS_NUMBER`) rather than the standard `ID` column.
+- [Flag](care-events/Flag.md) is not shown because its schema page does not yet document columns or foreign-key relationships.
+- [National_Data_Opt_Out](people/National_Data_Opt_Out.md) links to [Patient](people/Patient.md) through alternate patient keys (`SK_PATIENT_ID` or `NHS_NUMBER`) rather than the standard `ID` column.
 - Repeated `Organisation` and `Concept` references are grouped in the diagram labels to keep the schema-wide view readable. The individual table pages remain the source of truth for exact FK column names.

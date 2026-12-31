@@ -1,10 +1,9 @@
-# Schedule_Practitioner
-
-- [Schedule\_Practitioner](#schedule_practitioner)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Schedule_Practitioner
+description: The practitioners linked to a schedule.
+sidebar:
+  order: 4
+---
 
 ## Overview
 
@@ -23,11 +22,11 @@ If the schedule needed to be consulted, then there would be one created covering
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | id. | PK | -- |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | Unique record identifier including file row number for deduplication. |  | -- |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
 | `SCHEDULE_ID` | `UUID` | schedule id. | FK -> [Schedule](Schedule.md).ID | -- |
-| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](Practitioner.md).ID | -- |
+| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](../organisations-and-staff/Practitioner.md).ID | -- |
 | `LDS_IS_DELETED` | `BOOLEAN` | lds is deleted. | | -- |
 | `PUBLISHER_ORGANISATION_CODE` | `VARCHAR` | record owner organisation code. | | -- |
 | `SOURCE_EXTRACTION_DATE` | `TIMESTAMP` | source extraction date. | | -- |
@@ -56,10 +55,10 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Practitioner](Practitioner.md) | FK | PRACTITIONER_ID | ID | |
+| [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 | [Schedule](Schedule.md) | FK | SCHEDULE_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
 
 ## Notes

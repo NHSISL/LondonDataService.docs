@@ -1,10 +1,9 @@
-# Organisation
-
-- [Organisation](#organisation)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Organisation
+description: An organisation that provides, records, publishes or supplies care records.
+sidebar:
+  order: 1
+---
 
 ## Overview
 
@@ -32,7 +31,7 @@ As noted in the Event pattern, a Location represents where a service is performe
 | `ORGANISATION_CODE` | `VARCHAR` | organisation code. | | `ods_code` |
 | `ASSIGNING_AUTHORITY_CODE` | `VARCHAR` | assigning authority code. | | -- |
 | `NAME` | `VARCHAR` | name. | | `name` |
-| `PRIMARY_LOCATION_TYPE_SOURCE_CONCEPT_ID` | `UUID` | type code. | FK --> [Concept](Concept.md).CONCEPT_ID | `type_code` |
+| `PRIMARY_LOCATION_TYPE_SOURCE_CONCEPT_ID` | `UUID` | type code. | FK --> [Concept](../codes/Concept.md).CONCEPT_ID | `type_code` |
 | `TYPE_DESCRIPTION` | `VARCHAR` | type desc. | | `type_desc` |
 | `POSTCODE` | `VARCHAR` | postcode. | | `postcode` |
 | `PARENT_ORGANISATION_ID` | `UUID` | parent organisation id. | FK --> [Organisation](Organisation.md).ID | `parent_organization_id` |

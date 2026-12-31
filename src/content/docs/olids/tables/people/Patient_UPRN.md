@@ -1,10 +1,9 @@
-# Patient_UPRN
-
-- [Patient\_UPRN](#patient_uprn)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Patient_UPRN
+description: The Unique Property Reference Number (UPRN), or its pseudonym, for a patient's address.
+sidebar:
+  order: 6
+---
 
 ## Overview
 

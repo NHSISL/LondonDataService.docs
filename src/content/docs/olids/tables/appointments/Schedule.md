@@ -1,10 +1,9 @@
-# Schedule
-
-- [Schedule](#schedule)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Schedule
+description: When a practitioner, location or other resource is available to be booked.
+sidebar:
+  order: 3
+---
 
 ## Overview
 
@@ -22,12 +21,12 @@ The schedule does not provide any information about actual appointments. This se
 | --- | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | id. | PK | | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | lds record id. | | | -- |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | | -- |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | | -- |
-| `LOCATION_ID` | `UUID` | location id. | FK -> [Location](Location.md).ID | | -- |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | | -- |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | | -- |
+| `LOCATION_ID` | `UUID` | location id. | FK -> [Location](../organisations-and-staff/Location.md).ID | | -- |
 | `LOCATION_NAME` | `VARCHAR` | location. | | | `location` |
-| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](Practitioner.md).ID | | `practitioner_id` |
+| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](../organisations-and-staff/Practitioner.md).ID | | `practitioner_id` |
 | `START_DATETIME` | `TIMESTAMP` | start date. | | | `start_date` |
 | `END_DATETIME` | `TIMESTAMP` | end date. | | | -- |
 | `TYPE` | `VARCHAR` | type. | | | `type` |
@@ -62,10 +61,10 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Practitioner](Practitioner.md) | FK | PRACTITIONER_ID | ID | Derived from dbt relationship test or naming convention |
-| [Location](Location.md) | FK | LOCATION_ID | ID | Derived from dbt relationship test or naming convention |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
+| [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | Derived from dbt relationship test or naming convention |
+| [Location](../organisations-and-staff/Location.md) | FK | LOCATION_ID | ID | Derived from dbt relationship test or naming convention |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
 
 ## Notes

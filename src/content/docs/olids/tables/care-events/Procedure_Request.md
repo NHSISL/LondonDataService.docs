@@ -1,10 +1,9 @@
-# Procedure_Request
-
-- [Procedure\_Request](#procedure_request)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Procedure_Request
+description: A request for a procedure to be carried out.
+sidebar:
+  order: 8
+---
 
 ## Overview
 
@@ -32,18 +31,18 @@ The ProcedureRequest resource allows requesting only a single procedure. If a wo
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | id. | PK | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | lds record id. | - | -- |
-| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | `patient_id` |
-| `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisation id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisation id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id author. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](Practitioner.md).ID | `practitioner_id` |
+| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](../people/Patient.md).ID | `patient_id` |
+| `PERSON_ID` | `UUID` | person id. | FK -> [Person](../people/Person.md).ID | `person_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisation id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisation id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id author. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](../organisations-and-staff/Practitioner.md).ID | `practitioner_id` |
 | `ENCOUNTER_ID` | `UUID` | encounter id. | FK -> [Encounter](Encounter.md).ID | `encounter_id` |
 | `CLINICAL_EFFECTIVE_DATE` | `DATE` | clinical effective date. | - | `clinical_effective_date` |
-| `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | `UUID` | date precision concept id. | [Concept](Concept.md).CONCEPT_ID | `date_precision_concept_id` |
+| `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | `UUID` | date precision concept id. | [Concept](../codes/Concept.md).CONCEPT_ID | `date_precision_concept_id` |
 | `DATE_RECORDED` | `TIMESTAMP` | date recorded. | - | `date_recorded` |
 | `DESCRIPTION` | `VARCHAR` | description. | - | -- |
-| `PROCEDURE_REQUEST_SOURCE_CONCEPT_ID` | `UUID` | procedure request source concept id. | [Concept](Concept.md).CONCEPT_ID | `non_core_concept_id` |
+| `PROCEDURE_REQUEST_SOURCE_CONCEPT_ID` | `UUID` | procedure request source concept id. | [Concept](../codes/Concept.md).CONCEPT_ID | `non_core_concept_id` |
 | `AGE_AT_EVENT` | `NUMBER` | patient age, in whole years, at clinical effective date of event. | - | `age_at_event` |
 | `AGE_AT_EVENT_BABY` | `NUMBER` | patient age, in categorised groups for ages under 1 year, at clinical effective date of event. NULL where patient is over 1 years old. | - | -- |
 | `AGE_AT_EVENT_NEONATE` | `NUMBER` | patient age, in days under 27 days old, at clinical effective date. NULL where patient is over 27 days old. | - | -- |
@@ -85,14 +84,14 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Patient](Patient.md) | FK | PATIENT_ID | ID | - |
-| [Person](Person.md) | FK | PERSON_ID | ID | - |
-| [Practitioner](Practitioner.md) | FK | PRACTITIONER_ID | ID | - |
+| [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | - |
+| [Person](../people/Person.md) | FK | PERSON_ID | ID | - |
+| [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | - |
 | [Encounter](Encounter.md) | FK | ENCOUNTER_ID | ID | - |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
-| [Concept](Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](Concept.md) | FK | PROCEDURE_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
+| [Concept](../codes/Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | PROCEDURE_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
 
 ## Notes

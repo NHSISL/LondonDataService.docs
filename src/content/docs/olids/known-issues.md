@@ -1,22 +1,13 @@
-# OLIDS Known Issues
+---
+title: Known issues
+description: Confirmed problems in OLIDS data, what causes them, and how to work around them.
+sidebar:
+  order: 2
+---
 
 This document tracks confirmed data transformation issues, data supplier issues, schema quirks, and pipeline limitations in the **OneLondon Integrated Data Set (OLIDS)**. Where possible, recommended SQL workarounds are provided for analysts.
 
-> **Found a new issue?** Please check the summary table below first, then raise a report via [GitHub Issues](../../issues/new/choose).
-
-## Contents
-
-- [OLIDS Known Issues](#olids-known-issues)
-  - [Contents](#contents)
-  - [Status Legend](#status-legend)
-  - [Summary of Active Issues and Deviations](#summary-of-active-issues-and-deviations)
-  - [Detailed Issue Log](#detailed-issue-log)
-    - [🔴 Open Issues](#-open-issues)
-    - [🟡 Pending Release](#-pending-release)
-    - [🔵 Change Requests](#-change-requests)
-  - [🟢 Resolved Issues](#-resolved-issues)
-    - [🟢 Fixed issues](#-fixed-issues)
-    - [⭕ Accepted issues](#-accepted-issues)
+> **Found a new issue?** Please check the summary table below first, then raise a report via [GitHub Issues](https://github.com/NHSISL/LondonDataService.docs/issues/new/choose).
 
 ---
 
@@ -57,7 +48,7 @@ This document tracks confirmed data transformation issues, data supplier issues,
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [80279](https://sd.londonhds.nhs.uk/a/tickets/80279) | 🔴 Open | `national_data_opt_out` | *n/a* | All | — |
+| 80279 | 🔴 Open | `national_data_opt_out` | *n/a* | All | — |
 
 **Description:** A number of patients exist within the `OLIDS.patient` object who do not have an associated national data opt-out record.
 National opt-out tracking relies on a request using the NHS number supplied by the clinical system. If this value is invalid, empty, or incomplete, tracking is not possible—and no information is currently > available in the pseudonymised `patient` object to distinguish valid NHS numbers from erroneous ones.
@@ -69,7 +60,7 @@ National opt-out tracking relies on a request using the NHS number supplied by t
 
  ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -80,7 +71,7 @@ National opt-out tracking relies on a request using the NHS number supplied by t
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [77864](https://sd.londonhds.nhs.uk/a/tickets/77864) | 🔴 Open | `person`, `patient` | `person.id`, `patient.sk_patient_id` | All | — |
+| 77864 | 🔴 Open | `person`, `patient` | `person.id`, `patient.sk_patient_id` | All | — |
 
 The `sk_patient_id` is keyed against the supplied NHS number from the patient record, whereas `person.id` is a resolved person from PDS searches. Consequently, two or more distinct patient records—each with a different `patient.sk_patient_id`—can match to the same `person.id`.
 
@@ -91,7 +82,7 @@ Additionally, patient records exist within supplier datasets that are not flagge
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -101,7 +92,7 @@ Additionally, patient records exist within supplier datasets that are not flagge
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [75250](https://sd.londonhds.nhs.uk/a/tickets/75250) | 🔴 Open | `patient_address`, `patient_uprn` | `patient_address.postcode` | All | — |
+| 75250 | 🔴 Open | `patient_address`, `patient_uprn` | `patient_address.postcode` | All | — |
 
 A large number of patients have been identified without a Lower Super Output Area (LSOA). It is currently not possible to determine whether this is caused by incomplete or invalid postcode information in the supplied data.
 
@@ -110,7 +101,7 @@ A large number of patients have been identified without a Lower Super Output Are
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -120,7 +111,7 @@ A large number of patients have been identified without a Lower Super Output Are
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [73984](https://sd.londonhds.nhs.uk/a/tickets/73984) | 🔴 Open | `person` | Multiple address fields | All | — |
+| 73984 | 🔴 Open | `person` | Multiple address fields | All | — |
 
 The London Data Service (LDS) initiates a PDS trace for all patient records extracted from publishers, including patients who were deducted some time ago. Because PDS can only return a current-state response, a bulk extract containing historically deducted patients will trigger a PDS request that overwrites their record with their **current** address—which may differ from the address known to the publisher at the time of deduction.
 
@@ -129,7 +120,7 @@ The London Data Service (LDS) initiates a PDS trace for all patient records extr
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -141,7 +132,7 @@ The London Data Service (LDS) initiates a PDS trace for all patient records extr
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [75269](https://sd.londonhds.nhs.uk/a/tickets/75269) | 🟡 Resolved pending release | `person`, `patient` | `person.lds_is_deleted`, `patient.lds_is_deleted` | All | — |
+| 75269 | 🟡 Resolved pending release | `person`, `patient` | `person.lds_is_deleted`, `patient.lds_is_deleted` | All | — |
 
 The deleted status of a `person` entity inherits the deleted status of the most recently arriving related `patient` record. When two or more patient records link to the same person, a deleted patient record arriving later will mark the `person` as deleted even though another related patient remains active.
 
@@ -150,7 +141,7 @@ The deleted status of a `person` entity inherits the deleted status of the most 
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -160,7 +151,7 @@ The deleted status of a `person` entity inherits the deleted status of the most 
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [75220](https://sd.londonhds.nhs.uk/a/tickets/75220) | 🟡 Resolved pending release | `person`, `patient_opt_out` | `patient_address.postcode` | All | — |
+| 75220 | 🟡 Resolved pending release | `person`, `patient_opt_out` | `patient_address.postcode` | All | — |
 
 The `patient_opt_out` table is missing patient records that should exist with valid NHS numbers. Performing an anti-join between `patient_opt_out` and `person` for the South East London (SEL) region shows roughly 35,000 patients present in `person` who are absent from `patient_opt_out`.
 
@@ -173,7 +164,7 @@ The `patient_opt_out` table is missing patient records that should exist with va
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -194,7 +185,7 @@ The `patient_opt_out` table is missing patient records that should exist with va
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [73481](https://sd.londonhds.nhs.uk/a/tickets/73481) | 🔵 Change request | All tables | All | EMIS | — |
+| 73481 | 🔵 Change request | All tables | All | EMIS | — |
 
 South East London requires a reliable method to deduplicate records following a GP-to-GP (GP2GP) transfer. When a patient transfers from Practice A to Practice B, their observations and medications are cloned into Practice B's system. If both practices publish to the same subscriber, identical events appear from both publishers with little to distinguish them.
 
@@ -208,7 +199,7 @@ While `source_extraction_date` can be used to prioritise the most recently extra
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -235,7 +226,7 @@ For locally authored records, both IDs match. However, TPP supports patient tran
 
 ---
 
-[↑ Back to top](#olids-known-issues)
+[↑ Back to top](#_top)
 </details>
 <br>
 
@@ -256,7 +247,7 @@ For locally authored records, both IDs match. However, TPP supports patient tran
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [74690](https://sd.londonhds.nhs.uk/a/tickets/74690) | 🟢 Fixed | `patient_opt_out` | `patient_instruction_state` | All | — |
+| 74690 | 🟢 Fixed | `patient_opt_out` | `patient_instruction_state` | All | — |
 
 Patient instruction states were previously formatted inconsistently depending on the instruction category:
 
@@ -279,7 +270,7 @@ Patient instruction states were previously formatted inconsistently depending on
 
 | Ticket | Status | Affected Table(s) | Affected Column(s) | Source System(s) | GitHub |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [86336](https://sd.londonhds.nhs.uk/a/tickets/86336) | ⭕ Accepted | `patient_opt_out` | `patient_instruction_state` | EMIS | — |
+| 86336 | ⭕ Accepted | `patient_opt_out` | `patient_instruction_state` | EMIS | — |
 
 Primary Care data from EMIS includes a large number of historical appointments with a patient_id that cannot be found within the patient table
 
@@ -341,5 +332,4 @@ ORDER BY 1 DESC;
 
 <br>
 
-[↑ Back to top](#olids-known-issues)
-
+[↑ Back to top](#_top)

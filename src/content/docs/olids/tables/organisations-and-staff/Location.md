@@ -1,10 +1,9 @@
-# Location
-
-- [Location](#location)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Location
+description: A physical place where services are provided.
+sidebar:
+  order: 2
+---
 
 ## Overview
 
@@ -21,7 +20,7 @@ A Location includes both incidental locations (a place which is used for healthc
 | `ID` | `UUID` | id. | PK | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | Unique record identifier including file row number for deduplication. | | -- |
 | `NAME` | `VARCHAR` | name. | | `name` |
-| `LOCATION_TYPE_SOURCE_CONCEPT_ID` | `UUID` | type code. | FK -> [Concept](Concept.md).ID | `type_code` |
+| `LOCATION_TYPE_SOURCE_CONCEPT_ID` | `UUID` | type code. | FK -> [Concept](../codes/Concept.md).ID | `type_code` |
 | `TYPE_DESCRIPTION` | `VARCHAR` | type description. | | `type_desc` |
 | `IS_PRIMARY_LOCATION` | `BOOLEAN` | is primary location. | | -- |
 | `HOUSE_NAME` | `VARCHAR` | house name. | | -- |
@@ -57,8 +56,8 @@ erDiagram
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
 | [Organisation](Organisation.md) | FK | MANAGING_ORGANISATION_ID | ID | |
-| [Concept](Concept.md) | FK | LOCATION_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
-| [Location_Contact](Location_Contact.md) | JOIN | ID | LOCATION_ID | <Location contact to be added> |
+| [Concept](../codes/Concept.md) | FK | LOCATION_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Location_Contact](Location_Contact.md) | JOIN | ID | LOCATION_ID | \<Location contact to be added> |
 
 ## Notes
 

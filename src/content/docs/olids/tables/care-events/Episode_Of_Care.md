@@ -1,14 +1,9 @@
-# Episode_Of_Care
-
-- [Episode\_Of\_Care](#episode_of_care)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationships](#entity-relationships)
-  - [Notes](#notes)
-    - [Episode of Care History](#episode-of-care-history)
-      - [Questions on Episode of Care History](#questions-on-episode-of-care-history)
-        - [Does this change affect historic clinical events?](#does-this-change-affect-historic-clinical-events)
-        - [How does this change affect population count comparisons?](#how-does-this-change-affect-population-count-comparisons)
+---
+title: Episode_Of_Care
+description: A period in which an organisation manages the care of a patient.
+sidebar:
+  order: 2
+---
 
 ## Overview
 
@@ -25,19 +20,19 @@ An association between a patient and an organisation / healthcare provider(s) du
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | Unique business identifier for the entity. | PK | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | lds record id. | | -- |
-| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | `patient_id` |
-| `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id). | FK -> [Organisation](Organisation.md).ID | `organization_id` |
-| `MANAGING_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
+| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](../people/Patient.md).ID | `patient_id` |
+| `PERSON_ID` | `UUID` | person id. | FK -> [Person](../people/Person.md).ID | `person_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id). | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `MANAGING_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
 | `MANAGING_ORGANISATION_CODE` | `VARCHAR` | The Organisation Data Service (ODS) code of the organisation who is responsible for care delivery within the episode of care. | | -- |
-| `USUAL_GP_PRACTITIONER_IN_ROLE_ID` | `UUID` | usual gp practitioner in role id. | FK -> [Practitioner_In_Role](Practitioner_In_Role.md).ID | `usual_gp_practitioner_id` |
+| `USUAL_GP_PRACTITIONER_IN_ROLE_ID` | `UUID` | usual gp practitioner in role id. | FK -> [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md).ID | `usual_gp_practitioner_id` |
 | `EPISODE_OF_CARE_START_DATE` | `DATE` | episode of care start date. | | `date_registered` |
 | `EPISODE_OF_CARE_END_DATE` | `DATE` | episode of care end date. | | `date_registered_end` |
-| `TYPE` | `VARCHAR` | type. | <to be removed> | -- |
-| `EPISODE_TYPE_SOURCE_CONCEPT_ID` | `UUID` | episode type source concept id. | FK -> [Concept](Concept.md).ID | `registration_type_concept_id` |
-| `STATUS` | `VARCHAR` | status. | <to be removed> | -- |
-| `EPISODE_STATUS_SOURCE_CONCEPT_ID` | `UUID` | episode status source concept id. | FK -> [Concept](Concept.md).ID | `registration_status_concept_id` |
+| `TYPE` | `VARCHAR` | type. | \<to be removed> | -- |
+| `EPISODE_TYPE_SOURCE_CONCEPT_ID` | `UUID` | episode type source concept id. | FK -> [Concept](../codes/Concept.md).ID | `registration_type_concept_id` |
+| `STATUS` | `VARCHAR` | status. | \<to be removed> | -- |
+| `EPISODE_STATUS_SOURCE_CONCEPT_ID` | `UUID` | episode status source concept id. | FK -> [Concept](../codes/Concept.md).ID | `registration_status_concept_id` |
 | `LDS_IS_DELETED` | `BOOLEAN` | lds is deleted. | | -- |
 | `PUBLISHER_ORGANISATION_CODE` | `VARCHAR` | The Organisation Data Service (ODS) code of the organisation who, acting as the data controller, publishes the data. | | `organization_id` |
 | `SOURCE_EXTRACTION_DATE` | `TIMESTAMP` | source extraction date. | | -- |
@@ -73,20 +68,20 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Patient](Patient.md) | FK | PATIENT_ID | ID | |
-| [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | MANAGING_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](Concept.md) | FK | EPISODE_TYPE_SOURCE_CONCEPT_ID | ID | |
-| [Concept](Concept.md) | FK | EPISODE_STATUS_SOURCE_CONCEPT_ID | ID | |
-| [Practitioner_In_Role](Practitioner_In_Role.md) | FK | USUAL_GP_PRACTITIONER_IN_ROLE_ID | ID | |
+| [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
+| [Person](../people/Person.md) | FK | PERSON_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | MANAGING_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Concept](../codes/Concept.md) | FK | EPISODE_TYPE_SOURCE_CONCEPT_ID | ID | |
+| [Concept](../codes/Concept.md) | FK | EPISODE_STATUS_SOURCE_CONCEPT_ID | ID | |
+| [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md) | FK | USUAL_GP_PRACTITIONER_IN_ROLE_ID | ID | |
 
 ## Notes
 
 ### Episode of Care History
 
-As of [v3.0.1](../../Release-notes/4_OLIDS_Enrichment/v3.0.1.md), the episode of care (`EPISODE_OF_CARE`) table incorporates historic registration data available from the EMIS source object `admin_patient_history`.
+As of [v3.0.1](../../../../../../OLIDS/Release-notes/4_OLIDS_Enrichment/v3.0.1.md), the episode of care (`EPISODE_OF_CARE`) table incorporates historic registration data available from the EMIS source object `admin_patient_history`.
 
 The inclusion of this data allows us to close a gap whereby patients who left and rejoined a practice one or more times prior to the first bulk ever taken from the practice would only have their most recent registration period noted within the Episode of Care table. This led to a small variance in the number of registered patients when looking for registered population counts prior to the first bulk, a variance which grew in size the further back prior to the first bulk you looked.
 

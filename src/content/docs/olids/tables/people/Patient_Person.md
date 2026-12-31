@@ -1,10 +1,9 @@
-# Patient_Person
-
-- [Patient\_Person](#patient_person)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Patient_Person
+description: Links each patient record to a person.
+sidebar:
+  order: 3
+---
 
 ## Overview
 

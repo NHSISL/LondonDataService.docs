@@ -1,10 +1,9 @@
-# Person
-
-- [Person](#person)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Person
+description: One record for each person, combining national (PDS) records with records from source systems.
+sidebar:
+  order: 1
+---
 
 ## Overview
 

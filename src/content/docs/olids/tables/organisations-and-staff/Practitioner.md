@@ -1,23 +1,10 @@
-# Practitioner
+---
+title: Practitioner
+description: A person who provides healthcare or related services.
+sidebar:
+  order: 4
+---
 
-- [Practitioner](#practitioner)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
-    - [Name Field Differences](#name-field-differences)
-      - [EMIS Data](#emis-data)
-      - [TPP Data](#tpp-data)
-      - [Why Names Are Not Split for TPP](#why-names-are-not-split-for-tpp)
-      - [Impact on Users](#impact-on-users)
-        - [Querying Practitioner Names](#querying-practitioner-names)
-      - [Data Quality Checks](#data-quality-checks)
-        - [Important Context: Historical DQ Checks](#important-context-historical-dq-checks)
-        - [Validation Query: Source-Aware NULL Check](#validation-query-source-aware-null-check)
-      - [Best Practices for Developers](#best-practices-for-developers)
-      - [Future Considerations](#future-considerations)
-    - [Support](#support)
-  
 ## Overview
 
 Linked FHIR resource: [🔥 Practitioner](https://hl7.org/fhir/practitioner.html)

@@ -1,10 +1,9 @@
-# Concept Map
-
-- [Concept Map](#concept-map)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Equivalence](#equivalence)
-  - [Entity Relationships](#entity-relationships)
+---
+title: Concept_Map
+description: How codes in one code system map to codes in another.
+sidebar:
+  order: 2
+---
 
 ## Overview
 

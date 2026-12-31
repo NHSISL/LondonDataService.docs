@@ -24,7 +24,7 @@ You'll find that the core entities (patients, episodes, diagnoses, etc.) exist i
 ### 1. Understand the OLIDS Data Model
 
 Review the available documentation to familiarize yourself with the OLIDS structure:
-- **[Schema Documentation](../Schema/)** - Descriptions of all tables and their fields
+- **[Schema Documentation](../../../src/content/docs/olids/tables/index.md)** - Descriptions of all tables and their fields
 - **[Source Data](../Source-data/)** - Understanding what data is available and where it originates
 
 ### 2. Map Your Current Queries

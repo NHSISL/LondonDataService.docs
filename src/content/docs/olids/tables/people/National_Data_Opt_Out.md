@@ -1,16 +1,9 @@
-# National Data Opt Out
-
-- [National Data Opt Out](#national-data-opt-out)
-  - [Overview](#overview)
-  - [Columns](#columns)
-    - [Preference Type](#preference-type)
-    - [Preference Status](#preference-status)
-  - [Entity relationships](#entity-relationships)
-  - [Using the opt-out register](#using-the-opt-out-register)
-  - [Notes](#notes)
-    - [Caching](#caching)
-    - [Scope](#scope)
-    - [Filtering](#filtering)
+---
+title: National_Data_Opt_Out
+description: Whether a patient has opted out of sharing their data, under the National Data Opt-Out.
+sidebar:
+  order: 8
+---
 
 > [!NOTE]
 > This table currently holds only the patient data sharing data choices for the National Data Opt-Out **only** - hence its current name.

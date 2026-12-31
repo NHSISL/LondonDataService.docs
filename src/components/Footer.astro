@@ -1,0 +1,17 @@
+---
+// Starlight's footer, plus a script that every page needs.
+import Footer from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Footer />
+
+<script>
+  // Lets someone using a keyboard reach a wide table, diagram or code block, so they can scroll it sideways.
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0');
+      else target.removeAttribute('tabindex');
+    }
+  });
+  for (const element of document.querySelectorAll('.sl-markdown-content :is(table, pre)')) observer.observe(element);
+</script>

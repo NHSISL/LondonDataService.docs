@@ -1,10 +1,9 @@
-# Encounter
-
-- [Encounter](#encounter)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity relationship](#entity-relationship)
-  - [Notes](#notes)
+---
+title: Encounter
+description: An interaction between a patient and a healthcare provider, to deliver care or assess health.
+sidebar:
+  order: 1
+---
 
 ## Overview
 
@@ -22,18 +21,18 @@ A patient encounter is further characterized by the setting in which it takes pl
 | Column Name | Data Type (Size) | Description | PK/FK | Compass Equivalent |
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | Unique business identifier for the entity. | PK | `id` |
-| `LDS_SOURCE_RECORD_ID` | `UUID` | A unique identifier denoting the originating base-record prior to transform | <MISSING> | -- |
-| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | `patient_id` |
-| `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id). | FK -> [Organisation](Organisation.md).ID | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `service_provider_organization_id` |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | -- |
+| `LDS_SOURCE_RECORD_ID` | `UUID` | A unique identifier denoting the originating base-record prior to transform | \<MISSING> | -- |
+| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](../people/Patient.md).ID | `patient_id` |
+| `PERSON_ID` | `UUID` | person id. | FK -> [Person](../people/Person.md).ID | `person_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id). | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | linked organisaiton id provider. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `service_provider_organization_id` |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisation id. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | -- |
 | `EPISODE_OF_CARE_ID` | `UUID` | episode of care id. | FK -> [Episode_Of_Care](Episode_Of_Care.md).ID | `episode_of_care_id` |
-| `APPOINTMENT_ID` | `UUID` | appointment id. | FK -> [Appointment](Appointment.md).ID | `appointment_id` |
-| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](Practitioner.md).ID | `practitioner_id` |
+| `APPOINTMENT_ID` | `UUID` | appointment id. | FK -> [Appointment](../appointments/Appointment.md).ID | `appointment_id` |
+| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](../organisations-and-staff/Practitioner.md).ID | `practitioner_id` |
 | `LOCATION` | `VARCHAR` | location. | | `institution_location_id` |
-| `ENCOUNTER_SOURCE_CONCEPT_ID` | `UUID` | encounter source concept id. | FK -> [Concept](Concept.md).ID | `non_core_concept_id` |
-| `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | `UUID` | date precision concept id. | FK -> [Concept](Concept.md).ID | `date_precision_concept_id` |
+| `ENCOUNTER_SOURCE_CONCEPT_ID` | `UUID` | encounter source concept id. | FK -> [Concept](../codes/Concept.md).ID | `non_core_concept_id` |
+| `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | `UUID` | date precision concept id. | FK -> [Concept](../codes/Concept.md).ID | `date_precision_concept_id` |
 | `CONSULTATION_TYPE` | `VARCHAR` | consultation type. | | -- |
 | `CLINICAL_EFFECTIVE_DATE` | `DATE` | clinical effective date. | | `clinical_effective_date` |
 | `DATE_RECORDED` | `TIMESTAMP` | date recorded. | | `date_recorded` |
@@ -82,13 +81,13 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Patient](Patient.md) | FK | PATIENT_ID | ID | |
-| [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
+| [Person](../people/Person.md) | FK | PERSON_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
 | [Episode_Of_Care](Episode_Of_Care.md) | FK | EPISODE_OF_CARE_ID | ID | |
-| [Practitioner](Practitioner.md) | FK | PRACTITIONER_ID | ID | |
-| [Appointment](Appointment.md) | FK | APPOINTMENT_ID | ID | |
+| [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
+| [Appointment](../appointments/Appointment.md) | FK | APPOINTMENT_ID | ID | |
 
 ## Notes

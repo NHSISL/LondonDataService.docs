@@ -1,15 +1,9 @@
-# Schema notes
-
-- [Schema notes](#schema-notes)
-  - [Standards](#standards)
-    - ["datetime" or "date time"](#datetime-or-date-time)
-    - [source concept ID](#source-concept-id)
-  - [Provider, Author, Publisher Organisation ID](#provider-author-publisher-organisation-id)
-    - [Publisher Organisation](#publisher-organisation)
-    - [Author Organisation](#author-organisation)
-    - [Provider Organisation](#provider-organisation)
-    - [Supplier Organisation](#supplier-organisation)
-  - [Patient Ages](#patient-ages)
+---
+title: How to read the tables
+description: Conventions used in every OLIDS table, such as dates, codes, organisation roles and patient ages.
+sidebar:
+  order: 2
+---
 
 ## Standards
 

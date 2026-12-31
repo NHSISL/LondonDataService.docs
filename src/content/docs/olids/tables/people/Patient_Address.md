@@ -1,10 +1,9 @@
-# Patient_Address
-
-- [Patient\_Address](#patient_address)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Patient_Address
+description: A patient's addresses.
+sidebar:
+  order: 4
+---
 
 ## Overview
 
@@ -24,11 +23,11 @@ Patient addresses with different uses or applicable periods.
 | `LDS_SOURCE_RECORD_ID` | `UUID` | Unique record identifier including file row number for deduplication. | | | -- |
 | `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | | `patient_id` |
 | `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | organisation id of the record publisher^1^. | FK -> [Organisation](Organisation.md).ID | | `organization_id` |
-| `PROVIDER_ORGANISATION_ID` | `UUID` | organisation id of the care provider^1^. | FK -> [Organisation](Organisation.md).ID | | `organization_id` |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | organisation id record author^1^. | FK -> [Organisation](Organisation.md).ID | | `organization_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | organisation id of the record publisher^1^. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
+| `PROVIDER_ORGANISATION_ID` | `UUID` | organisation id of the care provider^1^. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | organisation id record author^1^. | FK -> [Organisation](../organisations-and-staff/Organisation.md).ID | | `organization_id` |
 | `IS_HOME_ADDRESS` | `BOOLEAN` | is home address. | | | -- |
-| `ADDRESS_TYPE_SOURCE_CONCEPT_ID` | `UUID` | address type source concept id. | FK -> [Concept](Concept.md).ID | | `use_concept_id` |
+| `ADDRESS_TYPE_SOURCE_CONCEPT_ID` | `UUID` | address type source concept id. | FK -> [Concept](../codes/Concept.md).ID | | `use_concept_id` |
 | `ADDRESS_LINE_1` | `VARCHAR` | address line 1. | | ❌column removed | `address_line_1` |
 | `ADDRESS_LINE_2` | `VARCHAR` | address line 2. | | ❌column removed | `address_line_2` |
 | `ADDRESS_LINE_3` | `VARCHAR` | address line 3. | | ❌column removed | `address_line_3` |
@@ -71,9 +70,9 @@ erDiagram
 | --- | --- | --- | --- | --- |
 | [Patient](Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](Concept.md) | FK | ADDRESS_TYPE_SOURCE_CONCEPT_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Concept](../codes/Concept.md) | FK | ADDRESS_TYPE_SOURCE_CONCEPT_ID | ID | |
 
 ## Notes

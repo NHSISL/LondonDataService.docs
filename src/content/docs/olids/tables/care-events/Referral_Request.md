@@ -1,10 +1,9 @@
-# Referral_Request
-
-- [Referral\_Request](#referral_request)
-  - [Overview](#overview)
-  - [Columns](#columns)
-  - [Entity Relationships](#entity-relationships)
-  - [Notes](#notes)
+---
+title: Referral_Request
+description: A request for a patient to be referred for further care.
+sidebar:
+  order: 9
+---
 
 ## Overview
 
@@ -36,24 +35,24 @@ ReferralRequest is also intended for use when there is a complete and more perma
 | --- | --- | --- | --- | --- |
 | `ID` | `UUID` | id. | PK | `id` |
 | `LDS_SOURCE_RECORD_ID` | `UUID` | lds record id. | - | -- |
-| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](Patient.md).ID | `patient_id` |
-| `PERSON_ID` | `UUID` | person id. | FK -> [Person](Person.md).ID | `person_id` |
-| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
-| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](_schema_notes.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](Organisation.md).ID | `organization_id` |
+| `PATIENT_ID` | `UUID` | patient id. | FK -> [Patient](../people/Patient.md).ID | `patient_id` |
+| `PERSON_ID` | `UUID` | person id. | FK -> [Person](../people/Person.md).ID | `person_id` |
+| `PUBLISHER_ORGANISATION_ID` | `UUID` | linked organisaiton id publisher. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
+| `AUTHOR_ORGANISATION_ID` | `UUID` | linked organisaiton id author. see [schema notes: publisher, provider, author](../how-to-read-the-tables.md#provider-author-publisher-organisation-id) | FK -> [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `organization_id` |
 | `ENCOUNTER_ID` | `UUID` | encounter id. | FK -> [Encounter](Encounter.md).ID | `encounter_id` |
-| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](Practitioner.md).ID | `practitioner_id` |
+| `PRACTITIONER_ID` | `UUID` | practitioner id. | FK -> [Practitioner](../organisations-and-staff/Practitioner.md).ID | `practitioner_id` |
 | `UNIQUE_BOOKING_REFERENCE_NUMBER` | `VARCHAR` | unique booking reference number. | | -- |
 | `CLINICAL_EFFECTIVE_DATE` | `DATE` | clinical effective date. | | `clinical_effective_date` |
-| `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | `UUID` | date precision concept id. | FK->[Concept](Concept.md).CONCEPT_ID | `date_precision_concept_id` |
-| `REQUESTER_ORGANISATION_ID` | `UUID` | requester organisation id. | [ORANGANISATION](Organisation.md).ID | `requester_organization_id` |
-| `RECIPIENT_ORGANISATION_ID` | `UUID` | recipient organisation id. | [ORANGANISATION](Organisation.md).ID | `recipient_organization_id` |
-| `REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID` | `UUID` | referral request priority concept id. | FK->[Concept](Concept.md).CONCEPT_ID | `referral_request_priority_concept_id` |
-| `REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID` | `UUID` | referral request type concept id. | FK->[Concept](Concept.md).CONCEPT_ID | `referral_request_type_concept_id` |
-| `REFERRAL_REQUEST_SPECIALTY_SOURCE_CONCEPT_ID` | `UUID` | referral request specialty concept id. | FK->[Concept](Concept.md).CONCEPT_ID | -- |
+| `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | `UUID` | date precision concept id. | FK->[Concept](../codes/Concept.md).CONCEPT_ID | `date_precision_concept_id` |
+| `REQUESTER_ORGANISATION_ID` | `UUID` | requester organisation id. | [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `requester_organization_id` |
+| `RECIPIENT_ORGANISATION_ID` | `UUID` | recipient organisation id. | [ORANGANISATION](../organisations-and-staff/Organisation.md).ID | `recipient_organization_id` |
+| `REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID` | `UUID` | referral request priority concept id. | FK->[Concept](../codes/Concept.md).CONCEPT_ID | `referral_request_priority_concept_id` |
+| `REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID` | `UUID` | referral request type concept id. | FK->[Concept](../codes/Concept.md).CONCEPT_ID | `referral_request_type_concept_id` |
+| `REFERRAL_REQUEST_SPECIALTY_SOURCE_CONCEPT_ID` | `UUID` | referral request specialty concept id. | FK->[Concept](../codes/Concept.md).CONCEPT_ID | -- |
 | `MODE` | `VARCHAR` | mode. | | `mode` |
 | `IS_OUTGOING_REFERRAL` | `BOOLEAN` | is outgoing referral. | | `outgoing_referral` |
 | `IS_REVIEW` | `BOOLEAN` | is review. | | `is_review` |
-| `REFERRAL_REQUEST_SOURCE_CONCEPT_ID` | `UUID` | referral request source concept id. | FK->[Concept](Concept.md).CONCEPT_ID | `non_core_concept_id` |
+| `REFERRAL_REQUEST_SOURCE_CONCEPT_ID` | `UUID` | referral request source concept id. | FK->[Concept](../codes/Concept.md).CONCEPT_ID | `non_core_concept_id` |
 | `AGE_AT_EVENT` | `NUMBER` | age at event. | | `age_at_event` |
 | `AGE_AT_EVENT_BABY` | `NUMBER` | age at event baby. | | -- |
 | `AGE_AT_EVENT_NEONATE` | `NUMBER` | age at event neonate. | | -- |
@@ -106,17 +105,17 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Patient](Patient.md) | FK | PATIENT_ID | ID | |
-| [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Practitioner](Practitioner.md) | FK | PRACTITIONER_ID | ID | |
+| [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
+| [Person](../people/Person.md) | FK | PERSON_ID | ID | |
+| [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 | [Encounter](Encounter.md) | FK | ENCOUNTER_ID | ID | |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
-| [Concept](Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](Concept.md) | FK | REFERRAL_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](Concept.md) | FK | REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](Concept.md) | FK | REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](Concept.md) | FK | REFERRAL_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
+| [Concept](../codes/Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
 
 ## Notes

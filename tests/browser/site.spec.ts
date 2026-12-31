@@ -99,7 +99,7 @@ test('the menu opens at the current page', async ({ page }) => {
 });
 
 test('an old address leads to the page that replaced it', async ({ page }) => {
-  await page.goto('OLIDS/known-issues.html#made-up-heading');
+  await page.goto('OLIDS/Documentation/known-issues.html#made-up-heading');
   await expect(page).toHaveURL(/\/olids\/known-issues\/#made-up-heading$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Known issues');
 });

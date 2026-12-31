@@ -1,5 +1,6 @@
 // Keeps links to the previous site working. That site used the repository's old folders as its addresses:
-// OLIDS/known-issues.md was at OLIDS/known-issues.html, and a README was at the address of its folder.
+// OLIDS/Documentation/known-issues.md was at OLIDS/Documentation/known-issues.html, and a README was
+// at the address of its folder.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

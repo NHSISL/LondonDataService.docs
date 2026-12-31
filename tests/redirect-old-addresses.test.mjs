@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { oldPagePath, redirectPage } from '../scripts/redirect-old-addresses.mjs';
 
 test('works out where the previous site served a file', () => {
-  assert.equal(oldPagePath('OLIDS/known-issues.md'), 'OLIDS/known-issues.html');
+  assert.equal(oldPagePath('OLIDS/Documentation/known-issues.md'), 'OLIDS/Documentation/known-issues.html');
   assert.equal(oldPagePath('OLIDS/Data-Schema/README.md'), 'OLIDS/Data-Schema/index.html');
   assert.equal(oldPagePath('cds-extended-properties/Read Me.md'), 'cds-extended-properties/Read Me.html');
 });

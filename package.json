@@ -1,0 +1,38 @@
+{
+  "name": "londondataservice-docs",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=26.15.1 <27"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "npm run check:content && npm test && npm run check:types && npm run build && npm run test:browser",
+    "check:content": "node scripts/check-content.mjs",
+    "check:types": "astro check",
+    "test": "node --test",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
+    "astro-mermaid": "2.2.2",
+    "github-slugger": "2.0.0",
+    "mermaid": "12.4.1",
+    "sharp": "0.35.6",
+    "starlight-auto-sidebar": "0.4.1",
+    "starlight-github-alerts": "0.5.0",
+    "starlight-links-validator": "0.27.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "playwright-core": "1.63.0",
+    "typescript": "6.0.3"
+  }
+}

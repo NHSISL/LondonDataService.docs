@@ -1,0 +1,56 @@
+---
+title: OLIDS release notes
+description: The latest release of each part of OLIDS, and how the parts fit together.
+sidebar:
+  label: Latest releases
+  order: 1
+---
+
+import LatestReleases from '../../../../components/LatestReleases.astro';
+
+This location provides a single place to review changes across the OLIDS delivery stack.
+
+## Latest releases
+
+<LatestReleases />
+
+## Structure
+
+Release notes are grouped by repository as OLIDS is delivered as a linked set of dbt projects with package dependencies:
+
+- **OLIDS_Share**: Core engine repository containing shared macros and common components.
+- **EMIS_OLIDS**: Dataset-specific repository containing logic to ingest, sequence, and model EMIS data into the OLIDS structure.
+- **TPP_OLIDS**: Dataset-specific repository containing logic to ingest, sequence, and model TPP data into the OLIDS structure.
+- **OLIDS_Enrichment**: Collation repository where datasets are combined and enriched with:
+	- PDS (Personal Demographics Service) responses
+	- UPRN (Unique Property Reference Number) matches
+	- National Data Opt-Out outcomes
+
+```mermaid
+flowchart LR
+    id1[OLIDS_Share]
+    id2[EMIS_OLIDS]
+    id3[TPP_OLIDS]
+    id4[OLIDS_Enrichment]
+
+    id1 --> id2
+    id1 --> id3
+    id1 --> id4
+
+    id2 --> id4
+    id3 --> id4
+```
+
+## Release Note Source
+
+Release notes are auto-generated in the delivery repositories and then copied into the relevant sub-folder here, then given a title and description. See [Document standards](../../contribute/document-standards.md#release-notes).
+
+Where available, entries should include traceability links (for example PRs and work items). Users may not be able to access these links until such time as we are able to make the source repositories public.
+
+## Publishing Cadence
+
+Releases are not published on a scheduled cadence. Instead releases are published as soon as possible upon successful completion of internal tests
+
+## Older releases
+
+Release notes from the earlier Synapse platform are in the [archive on GitHub](../../../../../OLIDS/Documentation/Synapse-Platform-Archive/Release-notes/README.md).

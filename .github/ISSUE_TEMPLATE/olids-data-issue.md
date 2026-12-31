@@ -35,4 +35,4 @@ How does this affect downstream reporting or cohorts?
 
 ## Suggested Workaround (Optional)
 
-If you have already found a SQL filter or logic that avoids the issue, share it here so we can add it to `OLIDS/known-issues.md`.
+If you have already found a SQL filter or logic that avoids the issue, share it here so we can add it to the [Known issues](https://github.com/NHSISL/LondonDataService.docs/blob/main/src/content/docs/olids/known-issues.md) page.

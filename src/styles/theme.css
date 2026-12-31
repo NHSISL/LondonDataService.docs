@@ -1,0 +1,75 @@
+/* OneLondon colours. The bright cyan is for decoration only: it is too pale for text. */
+:root {
+  --onelondon-teal: #004f69;
+  --onelondon-cyan: #00abcd;
+
+  /* Dark mode */
+  --sl-color-accent-low: #003f54;
+  --sl-color-accent: #00809f;
+  --sl-color-accent-high: #a6e1ee;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d5edf4;
+  --sl-color-accent: var(--onelondon-teal);
+  --sl-color-accent-high: #003f54;
+}
+
+:root[data-theme='light'] :is(h1, h2, h3) {
+  color: var(--onelondon-teal);
+}
+
+.page > header {
+  border-bottom: 3px solid var(--onelondon-cyan);
+}
+
+.site-title {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* The logo is not recoloured, so it needs a light panel to be readable in dark mode. */
+:root[data-theme='dark'] .site-title img {
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  background: white;
+}
+
+@media (max-width: 30rem) {
+  .site-title {
+    gap: 0.5rem;
+    font-size: var(--sl-text-xs);
+  }
+
+  .site-title img {
+    height: 1.4rem;
+  }
+}
+
+/* Table pages have up to six columns, so let the page use more of a wide screen. */
+:root {
+  --sl-content-width: 60rem;
+}
+
+.sl-markdown-content table {
+  font-size: var(--sl-text-sm);
+}
+
+/* Long column names wrap, so that more of the table fits without scrolling. */
+.sl-markdown-content :is(th, td) {
+  min-width: 7rem;
+}
+
+.sl-markdown-content td code {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content td:first-child:has(> code:only-child) {
+  max-width: 18rem;
+}
+
+/* Mermaid's own dark theme is too faint to read, and its styles use an ID, so these must be !important. */
+:root[data-theme='dark'] pre.mermaid :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+  color: white !important;
+  background: #1c1d21 !important;
+}

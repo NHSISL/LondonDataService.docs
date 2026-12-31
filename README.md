@@ -47,11 +47,9 @@ We’d love for you to:
 
 ## 🧭 Getting Started
 
-For information on how to contribute to this repository please see [the Contribution Guide](/Contribution%20Guide/)
-
-1. Check out the [README](./README.md) for an overview of **the contents of this repo**.
-1. Browse the Contribution Guide to see what others are working on or need help with.
-1. Join the conversation in [Discussions](./discussions) to share ideas and ask questions.
+1. Read the documentation on [the site](https://nhsisl.github.io/LondonDataService.docs/). Its pages are kept in [src/content/docs](src/content/docs).
+1. See [How to contribute](src/content/docs/contribute/index.md) to correct a page or add one.
+1. Join the conversation in [Discussions](https://github.com/NHSISL/LondonDataService.docs/discussions) to share ideas and ask questions.
 
 ---
 

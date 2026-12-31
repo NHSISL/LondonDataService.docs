@@ -83,9 +83,9 @@ erDiagram
 | --- | --- | --- | --- | --- |
 | [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
 | [Episode_Of_Care](Episode_Of_Care.md) | FK | EPISODE_OF_CARE_ID | ID | |
 | [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 | [Appointment](../appointments/Appointment.md) | FK | APPOINTMENT_ID | ID | |

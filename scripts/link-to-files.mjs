@@ -1,6 +1,6 @@
 // Lets a page link to another file by its path, such as [Patient](../people/Patient.md), so the same link
 // works on the site, on GitHub and in an editor.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slug } from 'github-slugger';
@@ -19,12 +19,13 @@ export function resolveFileLink(url, page, { root, pages, base, repo }) {
 
   const suffix = hash ? `#${hash}` : '';
   const pagePath = relative(pages, target);
-  if (pagePath.startsWith('..') || !pagePath.endsWith('.md')) {
-    return `${repo}/blob/main/${encodeURI(relative(root, target))}${suffix}`;
+  if (pagePath.startsWith('..') || !/\.mdx?$/.test(pagePath)) {
+    const view = statSync(target).isDirectory() ? 'tree' : 'blob';
+    return `${repo}/${view}/main/${encodeURI(relative(root, target))}${suffix}`;
   }
   // Astro names pages the same way, so v2.3.0.md becomes v230.
   const route = pagePath
-    .replace(/\.md$/, '')
+    .replace(/\.mdx?$/, '')
     .replace(/(^|\/)index$/, '')
     .split('/')
     .map((part) => slug(part))

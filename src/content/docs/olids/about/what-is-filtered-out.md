@@ -1,23 +1,11 @@
-# OLIDS filtering rules
+---
+title: What is filtered out
+description: The rules that remove records from OLIDS before it is shared, and how they have changed.
+sidebar:
+  order: 3
+---
 
 **Last Updated**: 18 February 2026
-
-- [OLIDS filtering rules](#olids-filtering-rules)
-  - [Overview](#overview)
-  - [Current Filtering Rules](#current-filtering-rules)
-    - [Exclusion of patients with PDS (Person Demographics Services) sensitive flag](#exclusion-of-patients-with-pds-person-demographics-services-sensitive-flag)
-  - [Previous filtering rules (no longer applied)](#previous-filtering-rules-no-longer-applied)
-    - [Exclusion of sensitive conditions](#exclusion-of-sensitive-conditions)
-  - [Change Decisions](#change-decisions)
-    - [Removal of Sensitive Condition Filtering](#removal-of-sensitive-condition-filtering)
-      - [Changes to Data Flows](#changes-to-data-flows)
-        - [Non-Identifiable Feeds: ICB Data Teams (SEL, SWL, NCL, NEL)](#non-identifiable-feeds-icb-data-teams-sel-swl-ncl-nel)
-        - [Identifiable Feeds: NWL ICB and NWL-LAP](#identifiable-feeds-nwl-icb-and-nwl-lap)
-    - [Scope of Change](#scope-of-change)
-    - [Data Protection Safeguards](#data-protection-safeguards)
-    - [Implementation](#implementation)
-    - [Related Documentation](#related-documentation)
-  - [Future Policy Considerations](#future-policy-considerations)
 
 ## Overview
 
@@ -173,7 +161,7 @@ These datasets were assessed and found to contain records that would fall within
 
 For full details of this policy change, including decision history, implementation steps, and technical specifications, see:
 
-- [Decision Record: Reversal of Restricted Code Filtering](./decision-record-restricted-code-filtering-reversal.md)
+- [Decision Record: Reversal of Restricted Code Filtering](decision-restricted-codes-february-2026.md)
 - OneLondon Health Data Board Decision (9 February 2026)
 - BI User Group Review (10-13 February 2026)
 - London IG Steering Group Review (12 February 2026)
@@ -187,3 +175,8 @@ For full details of this policy change, including decision history, implementati
 - Dataflows will need to be suspended
 - Significant resources will be required to assess, develop, test, and deploy filtering mechanisms
 - Historical data may require reprocessing
+
+## Downloads
+
+- [Value set definitions for sensitive conditions](value-sets/value_set_definitions_sensitive_conditions.xlsx) (Excel)
+- [Value sets as JSON files](value-sets)

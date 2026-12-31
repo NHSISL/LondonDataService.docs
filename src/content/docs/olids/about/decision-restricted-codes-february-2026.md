@@ -1,4 +1,9 @@
-# Decision Record: Reversal of Restricted Code Filtering in OLIDS GP Dataflows
+---
+title: "Decision: restricted codes, February 2026"
+description: The decision to stop filtering out legally restricted codes, and what it changed.
+sidebar:
+  order: 4
+---
 
 **Status**: Approved for Implementation | **Decision Date**: 9 February 2026
 
@@ -166,7 +171,7 @@ This decision applies **exclusively to LDS GP OLIDS dataflows**.
 
 ## Related Documentation
 
-- [Filtering Rules Documentation](../Filtering-rules/)
+- [Filtering Rules Documentation](what-is-filtered-out.md)
 - OneLondon Health Data Board Decision (9 Feb 2026)
 - BI User Group Review (10-13 Feb 2026)
 - London IG Steering Group Review (12 Feb 2026)

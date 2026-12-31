@@ -109,13 +109,13 @@ erDiagram
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
 | [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 | [Encounter](Encounter.md) | FK | ENCOUNTER_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | - |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
-| [Concept](../codes/Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
-| [Concept](../codes/Concept.md) | FK | REFERRAL_REQUEST_SOURCE_CONCEPT_ID | CONCEPT_ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | - |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | - |
+| [Concept](../codes/Concept.md) | FK | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | `REFERRAL_REQUEST_SOURCE_CONCEPT_ID` | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | `REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID` | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | `REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID` | CONCEPT_ID | - |
+| [Concept](../codes/Concept.md) | FK | `REFERRAL_REQUEST_SOURCE_CONCEPT_ID` | CONCEPT_ID | - |
 
 ## Notes

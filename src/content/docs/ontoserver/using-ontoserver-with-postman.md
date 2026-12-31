@@ -1,24 +1,8 @@
-OntoServer Guide to Postman
-=====================
-
-Contents:
----------
-
-Part | Topic
----- | -----
-**1**| [Introduction](#introduction)
-1.1  | Client credentials
-**2**| [Code Systems](#code-systems)
-1.1  | How to READ a Code System
-2.2  | How to PUT a Code System
-2.3  | How to update a Code System
-**3**| [Value Sets](#value-sets)
-3.1  | How to Search a Value Set by name
-3.2  | How to expand a Value Set
-**4**| [Concept Maps](#concept-maps)
-4.1  | How to read a concept map
-4.2  | How to update a concept map
-
+---
+title: Using Ontoserver with Postman
+description: How to read and update code systems, value sets and concept maps through the Ontoserver API.
+sidebar:
+  order: 2
 ---
 
 ## Introduction
@@ -33,7 +17,7 @@ Postman is an environment that supports the building, testing and use of APIs.
 
 Postman also enables the creation and sharing of collections. Ontoserver collections can be imported into your own Postman instance. 
 
-These collections contain CRUD (Create, Read, Update and Delete) operations using the POST, GET, PUT and DELETE, HTTP method (see onelondon.postman.zip).
+These collections contain CRUD (Create, Read, Update and Delete) operations using the POST, GET, PUT and DELETE, HTTP method (see [onelondon.postman.zip](onelondon.postman.zip)).
 
 **GET requests** are used to get data from an endpoint. For example, you can read specific information in a concept map, by sending a GET request.
 
@@ -390,3 +374,7 @@ Use the blue Send button to send the query to the server and the response will l
 
 The Concept Map can be updated with additional mappings or changes to the metadata.
 
+## Downloads
+
+- [Postman collections](onelondon.postman.zip)
+- [Python scripts for Ontoserver](ontoserver_scripts_python.zip)

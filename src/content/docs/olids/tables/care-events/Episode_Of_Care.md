@@ -70,18 +70,18 @@ erDiagram
 | --- | --- | --- | --- | --- |
 | [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | MANAGING_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | EPISODE_TYPE_SOURCE_CONCEPT_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | EPISODE_STATUS_SOURCE_CONCEPT_ID | ID | |
-| [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md) | FK | USUAL_GP_PRACTITIONER_IN_ROLE_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `MANAGING_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `EPISODE_TYPE_SOURCE_CONCEPT_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `EPISODE_STATUS_SOURCE_CONCEPT_ID` | ID | |
+| [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md) | FK | `USUAL_GP_PRACTITIONER_IN_ROLE_ID` | ID | |
 
 ## Notes
 
 ### Episode of Care History
 
-As of [v3.0.1](../../../../../../OLIDS/Release-notes/4_OLIDS_Enrichment/v3.0.1.md), the episode of care (`EPISODE_OF_CARE`) table incorporates historic registration data available from the EMIS source object `admin_patient_history`.
+As of [v3.0.1](../../release-notes/olids-enrichment/version-3/v3.0.1.md), the episode of care (`EPISODE_OF_CARE`) table incorporates historic registration data available from the EMIS source object `admin_patient_history`.
 
 The inclusion of this data allows us to close a gap whereby patients who left and rejoined a practice one or more times prior to the first bulk ever taken from the practice would only have their most recent registration period noted within the Episode of Care table. This led to a small variance in the number of registered patients when looking for registered population counts prior to the first bulk, a variance which grew in size the further back prior to the first bulk you looked.
 

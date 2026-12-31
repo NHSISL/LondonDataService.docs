@@ -1,4 +1,10 @@
-## Medicus bulk extract: table relationships
+---
+title: How the Medicus tables join
+description: Diagrams of how the Medicus tables join, and the joins to be careful with. This is a draft.
+sidebar:
+  label: How the tables join
+  order: 3
+---
 
 Source: https://build.medicus.health/bulk-data-extracts/schema/ (read 30 December 2026).
 

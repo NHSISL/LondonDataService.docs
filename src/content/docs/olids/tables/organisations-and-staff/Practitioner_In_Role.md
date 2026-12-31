@@ -69,9 +69,9 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](Organisation.md) | FK | EMPLOYER_ORGANISATION_ID | ID | |
+| [Organisation](Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](Organisation.md) | FK | `EMPLOYER_ORGANISATION_ID` | ID | |
 | [Practitioner](Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 
 ## Notes

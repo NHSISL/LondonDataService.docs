@@ -7,10 +7,24 @@ import starlightAutoSidebar from 'starlight-auto-sidebar';
 import starlightGitHubAlerts from 'starlight-github-alerts';
 import starlightLinksValidator from 'starlight-links-validator';
 import { linkToFiles } from './scripts/link-to-files.mjs';
+import { redirectOldAddresses } from './scripts/redirect-old-addresses.mjs';
 
 const repo = 'https://github.com/NHSISL/LondonDataService.docs';
 // GitHub Pages serves the site under the repository name.
 const base = '/LondonDataService.docs';
+
+const files = {
+  root: fileURLToPath(new URL('.', import.meta.url)),
+  pages: fileURLToPath(new URL('./src/content/docs/', import.meta.url)),
+  base,
+  repo,
+};
+
+const group = (label, directory) => ({
+  label,
+  collapsed: true,
+  items: [{ autogenerate: { directory, collapsed: true } }],
+});
 
 export default defineConfig({
   site: 'https://nhsisl.github.io',
@@ -18,14 +32,7 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     processor: satteri({
-      mdastPlugins: [
-        linkToFiles({
-          root: fileURLToPath(new URL('.', import.meta.url)),
-          pages: fileURLToPath(new URL('./src/content/docs/', import.meta.url)),
-          base,
-          repo,
-        }),
-      ],
+      mdastPlugins: [linkToFiles(files)],
     }),
   },
   integrations: [
@@ -50,8 +57,12 @@ export default defineConfig({
       ],
       sidebar: [
         { label: 'Home', link: '/' },
-        { label: 'OLIDS', collapsed: true, items: [{ autogenerate: { directory: 'olids', collapsed: true } }] },
+        group('OLIDS', 'olids'),
+        group('Commissioning Data Sets', 'commissioning-data-sets'),
+        group('Ontoserver', 'ontoserver'),
+        group('Contribute', 'contribute'),
       ],
     }),
+    redirectOldAddresses(files),
   ],
 });

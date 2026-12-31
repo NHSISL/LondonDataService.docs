@@ -1,4 +1,9 @@
-# OLIDS Data Quality Tests
+---
+title: Testing data quality
+description: SQL tests that check the quality of your OLIDS data in Snowflake, and how to run them.
+sidebar:
+  order: 6
+---
 
 SQL-based data quality tests for OLIDS, run against Snowflake. Portable across London ICBs — each ICB sets their own database name via `.env` and the runner auto-detects schema names at startup.
 
@@ -15,13 +20,13 @@ Python and all dependencies are installed automatically by the setup script via 
 
 ```powershell
 # Windows
-cd OLIDS/Testing
+cd src/content/docs/olids/testing-data-quality
 .\setup.ps1
 ```
 
 ```bash
 # macOS
-cd OLIDS/Testing
+cd src/content/docs/olids/testing-data-quality
 ./setup.sh
 ```
 
@@ -31,7 +36,7 @@ This installs [uv](https://docs.astral.sh/uv/), prompts for Snowflake credential
 
 ## Running Tests
 
-All commands assume you're in the `OLIDS/Testing` directory.
+All commands assume you're in the `src/content/docs/olids/testing-data-quality` directory.
 
 ```bash
 # Run all tests
@@ -139,3 +144,7 @@ For tests that reference datasets unique to your ICB (e.g. local reference table
 ```bash
 uv run run_tests.py --dir my-icb-tests
 ```
+
+## The files
+
+The [scripts and SQL tests](testing-data-quality) are in the same folder as this page.

@@ -70,9 +70,9 @@ erDiagram
 | --- | --- | --- | --- | --- |
 | [Patient](Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | ADDRESS_TYPE_SOURCE_CONCEPT_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `ADDRESS_TYPE_SOURCE_CONCEPT_ID` | ID | |
 
 ## Notes

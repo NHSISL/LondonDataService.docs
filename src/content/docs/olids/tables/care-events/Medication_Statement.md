@@ -128,10 +128,10 @@ erDiagram
 | [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 | [Diagnostic_Order](Diagnostic_Order.md) | FK | DIAGNOSTIC_ORDER_ID | ID | |
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
 | [Referral_Request](Referral_Request.md) | FK | REFERRAL_REQUEST_ID | ID | |
-| [Allergy_Intolerance](Allergy_Intolerance.md) | FK | ALLERGY_INTOLERANCE_ID | ID | |
+| [Allergy_Intolerance](Allergy_Intolerance.md) | FK | `ALLERGY_INTOLERANCE_ID` | ID | |
 
 ## Notes

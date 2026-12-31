@@ -49,7 +49,7 @@ PDS responses will always be used over an source system stub where both exist fo
 | `NOMINATED_PHARMACY` | `VARCHAR` | PDS nominated pharmacy ODS code. NULL for EMIS stub rows. | | | -- |
 | `DISPENSING_DOCTOR` | `VARCHAR` | PDS dispensing doctor code. NULL for EMIS stub rows. | | | -- |
 | `MEDICAL_APPLIANCE_SUPPLIER` | `VARCHAR` | PDS medical appliance supplier code. NULL for EMIS stub rows. | | | -- |
-| `GP_PRACTICE_CODE` | `VARCHAR` | ODS code of the patient's registered GP practice. For PDS rows this comes directly from the PDS response. For EMIS stub rows it is resolved from Organisation via the patient's LDS_BUSINESS_ID_ORGANISATION; defaults to 'Unknown' when no match is found. | | | -- |
+| `GP_PRACTICE_CODE` | `VARCHAR` | ODS code of the patient's registered GP practice. For PDS rows this comes directly from the PDS response. For EMIS stub rows it is resolved from Organisation via the patient's `LDS_BUSINESS_ID_ORGANISATION`; defaults to 'Unknown' when no match is found. | | | -- |
 | `GP_REGISTRATION_DATE` | `VARCHAR` | Date the patient registered with their current GP practice. Populated for PDS rows only; NULL for EMIS stub rows. | | | -- |
 | `NHAIS_POSTING_ID` | `VARCHAR` | PDS NHAIS posting identifier. NULL for EMIS stub rows. | | | -- |
 | `AS_AT_DATE` | `VARCHAR` | The date the PDS record was valid as at. NULL for EMIS stub rows. | | ❌ column removed | -- |

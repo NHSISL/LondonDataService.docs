@@ -42,6 +42,6 @@ erDiagram
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
 | [Location](Location.md) | FK | LOCATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | CONTACT_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Concept](../codes/Concept.md) | FK | `CONTACT_TYPE_SOURCE_CONCEPT_ID` | CONCEPT_ID | |
 
 ## Notes

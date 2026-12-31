@@ -21,10 +21,13 @@ const phoneWidths = [320, 390];
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-// Diagrams are drawn in the browser, after the page loads.
+// Diagrams are drawn in the browser, after the page loads. The largest page has 16 of them.
+const diagramTimeout = 30_000;
+test.describe.configure({ timeout: 60_000 });
+
 async function openPage(page: Page, path: string) {
   await page.goto(path);
-  await expect(page.locator('pre.mermaid:not(:has(svg))')).toHaveCount(0);
+  await expect(page.locator('pre.mermaid:not(:has(svg))')).toHaveCount(0, { timeout: diagramTimeout });
 }
 
 test('the list of pages is not empty', () => {
@@ -33,11 +36,12 @@ test('the list of pages is not empty', () => {
 
 for (const path of pages) {
   for (const colorScheme of ['light', 'dark'] as const) {
-    test(`${path} passes accessibility checks in ${colorScheme} mode`, async ({ browser }) => {
+    test(`${path} has working diagrams and passes accessibility checks in ${colorScheme} mode`, async ({ browser }) => {
       const context = await browser.newContext({ colorScheme });
       const page = await context.newPage();
       await openPage(page, path);
       await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+      await expect(page.locator('pre.mermaid').filter({ hasText: 'Syntax error' })).toHaveCount(0);
       const { violations } = await new AxeBuilder({ page }).withTags(wcag).analyze();
       const problems = violations
         .flatMap(({ id, nodes }) => nodes.map((node) => `${id}: ${node.target.join(' ')}`))
@@ -86,17 +90,30 @@ test('a reader can switch to dark mode, and the choice is kept', async ({ page }
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('no diagram has a mistake in it', async ({ page }) => {
-  for (const path of pages) {
-    await openPage(page, path);
-    await expect(page.locator('pre.mermaid').filter({ hasText: 'Syntax error' }), path).toHaveCount(0);
-  }
-});
-
 test('the menu opens at the current page', async ({ page }) => {
   await page.goto('olids/tables/care-events/observation/');
   const menu = page.getByRole('navigation', { name: 'Main' });
   await expect(menu.getByRole('link', { name: 'Observation', exact: true })).toHaveAttribute('aria-current', 'page');
   await expect(menu.getByRole('link', { name: 'Observation', exact: true })).toBeVisible();
   await expect(menu.getByRole('link', { name: 'Schedule', exact: true })).toBeHidden();
+});
+
+test('an old address leads to the page that replaced it', async ({ page }) => {
+  await page.goto('OLIDS/known-issues.html#made-up-heading');
+  await expect(page).toHaveURL(/\/olids\/known-issues\/#made-up-heading$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Known issues');
+});
+
+test('the home page links to the latest release of each part of OLIDS', async ({ page }) => {
+  await page.goto('./');
+  const releases = page.getByRole('main').getByRole('link', { name: /^\w+ v[\d.]+$/ });
+  await expect(releases).toHaveCount(4);
+  await releases.first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/ v[\d.]+$/);
+});
+
+test('every page links to the accessibility statement', async ({ page }) => {
+  await page.goto('olids/known-issues/');
+  await page.getByRole('link', { name: 'Accessibility statement' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Accessibility statement');
 });

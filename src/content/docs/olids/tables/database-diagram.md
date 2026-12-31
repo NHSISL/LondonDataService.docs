@@ -1,18 +1,18 @@
 ---
 title: Database diagram
-description: Diagrams of how the OLIDS tables join to each other.
+description: Diagrams and tables of how the OLIDS tables join to each other.
 sidebar:
   order: 3
-# Leaves out the list of headings, to give the diagrams more room.
-tableOfContents: false
 ---
 
-This page consolidates the foreign-key relationships documented on the table pages. The diagrams are large, so zoom in to read them, or use the smaller diagram on each table's page.
+This page shows how the OLIDS tables join. It is split into subjects, because one diagram of every table is too large to read.
 
 > [!NOTE]
-> The diagrams below are derived from the documented `PK/FK` columns in each table page. They reflect the current documentation, including indicative relationships where the source pages note that optionality is still being clarified.
+> The diagrams and tables come from the `PK/FK` columns on each table's page. Whether some relationships are optional or mandatory is still being clarified.
 
-## Core patient and clinical flow
+In each diagram, a line's label is the column that makes the join.
+
+## People and patients
 
 ```mermaid
 erDiagram
@@ -26,131 +26,118 @@ erDiagram
     PERSON ||--o{ PATIENT_CONTACT : PERSON_ID
     PATIENT ||--|| PATIENT_AGE_FLAGS : ID
     PATIENT ||--o{ NATIONAL_DATA_OPT_OUT : alternate_patient_keys
+```
 
-    PATIENT ||--o{ EPISODE_OF_CARE : PATIENT_ID
-    PERSON ||--o{ EPISODE_OF_CARE : PERSON_ID
+[National_Data_Opt_Out](people/National_Data_Opt_Out.md) joins to Patient by `SK_PATIENT_ID` or `NHS_NUMBER`, not by the usual `ID`.
+
+## Episodes, encounters and appointments
+
+```mermaid
+erDiagram
     PRACTITIONER_IN_ROLE ||--o{ EPISODE_OF_CARE : USUAL_GP_PRACTITIONER_IN_ROLE_ID
-
     EPISODE_OF_CARE ||--o{ ENCOUNTER : EPISODE_OF_CARE_ID
     APPOINTMENT ||--o{ ENCOUNTER : APPOINTMENT_ID
-    PATIENT ||--o{ ENCOUNTER : PATIENT_ID
-    PERSON ||--o{ ENCOUNTER : PERSON_ID
-    PRACTITIONER ||--o{ ENCOUNTER : PRACTITIONER_ID
+```
 
-    PATIENT ||--o{ OBSERVATION : PATIENT_ID
-    PERSON ||--o{ OBSERVATION : PERSON_ID
-    ENCOUNTER ||--o{ OBSERVATION : ENCOUNTER_ID
-    PRACTITIONER ||--o{ OBSERVATION : PRACTITIONER_ID
+## Orders, observations and medication
+
+```mermaid
+erDiagram
     OBSERVATION ||--o{ OBSERVATION : PARENT_OBSERVATION_ID
-
-    PATIENT ||--o{ ALLERGY_INTOLERANCE : PATIENT_ID
-    PERSON ||--o{ ALLERGY_INTOLERANCE : PERSON_ID
-    ENCOUNTER ||--o{ ALLERGY_INTOLERANCE : ENCOUNTER_ID
-    PRACTITIONER ||--o{ ALLERGY_INTOLERANCE : PRACTITIONER_ID
-
-    PATIENT ||--o{ DIAGNOSTIC_ORDER : PATIENT_ID
-    PERSON ||--o{ DIAGNOSTIC_ORDER : PERSON_ID
-    ENCOUNTER ||--o{ DIAGNOSTIC_ORDER : ENCOUNTER_ID
-    PRACTITIONER ||--o{ DIAGNOSTIC_ORDER : PRACTITIONER_ID
     OBSERVATION ||--o{ DIAGNOSTIC_ORDER : PARENT_OBSERVATION_ID
-
-    PATIENT ||--o{ PROCEDURE_REQUEST : PATIENT_ID
-    PERSON ||--o{ PROCEDURE_REQUEST : PERSON_ID
-    ENCOUNTER ||--o{ PROCEDURE_REQUEST : ENCOUNTER_ID
-    PRACTITIONER ||--o{ PROCEDURE_REQUEST : PRACTITIONER_ID
-
-    PATIENT ||--o{ REFERRAL_REQUEST : PATIENT_ID
-    PERSON ||--o{ REFERRAL_REQUEST : PERSON_ID
-    ENCOUNTER ||--o{ REFERRAL_REQUEST : ENCOUNTER_ID
-    PRACTITIONER ||--o{ REFERRAL_REQUEST : PRACTITIONER_ID
-
-    PATIENT ||--o{ MEDICATION_STATEMENT : PATIENT_ID
-    PERSON ||--o{ MEDICATION_STATEMENT : PERSON_ID
-    ENCOUNTER ||--o{ MEDICATION_STATEMENT : ENCOUNTER_ID
-    PRACTITIONER ||--o{ MEDICATION_STATEMENT : PRACTITIONER_ID
     OBSERVATION ||--o{ MEDICATION_STATEMENT : OBSERVATION_ID
     ALLERGY_INTOLERANCE ||--o{ MEDICATION_STATEMENT : ALLERGY_INTOLERANCE_ID
     DIAGNOSTIC_ORDER ||--o{ MEDICATION_STATEMENT : DIAGNOSTIC_ORDER_ID
     REFERRAL_REQUEST ||--o{ MEDICATION_STATEMENT : REFERRAL_REQUEST_ID
-
     MEDICATION_STATEMENT ||--o{ MEDICATION_ORDER : MEDICATION_STATEMENT_ID
-    PATIENT ||--o{ MEDICATION_ORDER : PATIENT_ID
-    PERSON ||--o{ MEDICATION_ORDER : PERSON_ID
-    ENCOUNTER ||--o{ MEDICATION_ORDER : ENCOUNTER_ID
-    PRACTITIONER ||--o{ MEDICATION_ORDER : PRACTITIONER_ID
     OBSERVATION ||--o{ MEDICATION_ORDER : OBSERVATION_ID
     ALLERGY_INTOLERANCE ||--o{ MEDICATION_ORDER : ALLERGY_INTOLERANCE_ID
     DIAGNOSTIC_ORDER ||--o{ MEDICATION_ORDER : DIAGNOSTIC_ORDER_ID
     REFERRAL_REQUEST ||--o{ MEDICATION_ORDER : REFERRAL_REQUEST_ID
 ```
 
-## Scheduling and workforce
+## What care events have in common
+
+Most care event tables also join to the patient, person, encounter and practitioner. This table gives the column to use for each.
+
+| Table | [Patient](people/Patient.md) | [Person](people/Person.md) | [Encounter](care-events/Encounter.md) | [Practitioner](organisations-and-staff/Practitioner.md) |
+| --- | --- | --- | --- | --- |
+| [Episode_Of_Care](care-events/Episode_Of_Care.md) | `PATIENT_ID` | `PERSON_ID` | No | No |
+| [Encounter](care-events/Encounter.md) | `PATIENT_ID` | `PERSON_ID` | No | `PRACTITIONER_ID` |
+| [Observation](care-events/Observation.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Allergy_Intolerance](care-events/Allergy_Intolerance.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Diagnostic_Order](care-events/Diagnostic_Order.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Procedure_Request](care-events/Procedure_Request.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Referral_Request](care-events/Referral_Request.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Medication_Statement](care-events/Medication_Statement.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Medication_Order](care-events/Medication_Order.md) | `PATIENT_ID` | `PERSON_ID` | `ENCOUNTER_ID` | `PRACTITIONER_ID` |
+| [Flag](care-events/Flag.md) | `PATIENT_ID` | `PERSON_ID` | No | No |
+
+## Appointments, schedules and staff
 
 ```mermaid
 erDiagram
-    ORGANISATION ||--o{ PRACTITIONER : publisher_author_refs
     PRACTITIONER ||--o{ PRACTITIONER_IN_ROLE : PRACTITIONER_ID
-    ORGANISATION ||--o{ PRACTITIONER_IN_ROLE : publisher_author_employer_refs
-
-    ORGANISATION ||--o{ LOCATION : MANAGING_ORGANISATION_ID
     LOCATION ||--o{ SCHEDULE : LOCATION_ID
     PRACTITIONER ||--o{ SCHEDULE : PRACTITIONER_ID
-    ORGANISATION ||--o{ SCHEDULE : publisher_provider_author_refs
-
     SCHEDULE ||--o{ SCHEDULE_PRACTITIONER : SCHEDULE_ID
     PRACTITIONER ||--o{ SCHEDULE_PRACTITIONER : PRACTITIONER_ID
-    ORGANISATION ||--o{ SCHEDULE_PRACTITIONER : publisher_provider_author_refs
-
-    PATIENT ||--o{ APPOINTMENT : PATIENT_ID
-    PERSON ||--o{ APPOINTMENT : PERSON_ID
     PRACTITIONER_IN_ROLE ||--o{ APPOINTMENT : PRACTITIONER_IN_ROLE_ID
     SCHEDULE ||--o{ APPOINTMENT : SCHEDULE_ID
-    ORGANISATION ||--o{ APPOINTMENT : publisher_provider_author_refs
-
     APPOINTMENT ||--o{ APPOINTMENT_PRACTITIONER : APPOINTMENT_ID
-    PATIENT ||--o{ APPOINTMENT_PRACTITIONER : PATIENT_ID
-    PERSON ||--o{ APPOINTMENT_PRACTITIONER : PERSON_ID
     PRACTITIONER ||--o{ APPOINTMENT_PRACTITIONER : PRACTITIONER_ID
-    ORGANISATION ||--o{ APPOINTMENT_PRACTITIONER : publisher_provider_author_refs
+    LOCATION ||--o{ LOCATION_CONTACT : LOCATION_ID
 ```
 
-## Reference and hierarchy tables
+Appointment and Appointment_Practitioner also join to [Patient](people/Patient.md) by `PATIENT_ID` and [Person](people/Person.md) by `PERSON_ID`.
 
-```mermaid
-erDiagram
-    CONCEPT ||--o{ CONCEPT_MAP : SOURCE_CONCEPT_ID
-    CONCEPT ||--o{ CONCEPT_MAP : TARGET_CONCEPT_ID
-    CONCEPT ||--o{ PATIENT : GENDER_SOURCE_CONCEPT_ID
-    CONCEPT ||--o{ PATIENT_ADDRESS : ADDRESS_TYPE_SOURCE_CONCEPT_ID
-    CONCEPT ||--o{ PATIENT_CONTACT : CONTACT_TYPE_SOURCE_CONCEPT_ID
-    CONCEPT ||--o{ ORGANISATION : PRIMARY_LOCATION_TYPE_SOURCE_CONCEPT_ID
-    CONCEPT ||--o{ LOCATION : LOCATION_TYPE_SOURCE_CONCEPT_ID
-    CONCEPT ||--o{ APPOINTMENT : status_booking_contact_refs
-    CONCEPT ||--o{ ENCOUNTER : source_and_date_precision_refs
-    CONCEPT ||--o{ EPISODE_OF_CARE : type_and_status_refs
-    CONCEPT ||--o{ OBSERVATION : clinical_result_and_type_refs
-    CONCEPT ||--o{ ALLERGY_INTOLERANCE : date_precision_and_type_refs
-    CONCEPT ||--o{ MEDICATION_STATEMENT : date_authorisation_type_refs
-    CONCEPT ||--o{ MEDICATION_ORDER : date_precision_and_type_refs
-    CONCEPT ||--o{ DIAGNOSTIC_ORDER : date_units_order_episodicity_refs
-    CONCEPT ||--o{ PROCEDURE_REQUEST : date_and_procedure_refs
-    CONCEPT ||--o{ REFERRAL_REQUEST : date_priority_type_specialty_source_refs
+## Codes
 
-    ORGANISATION ||--o{ ORGANISATION : PARENT_ORGANISATION_ID
-    ORGANISATION ||--o{ PATIENT : publisher_provider_author_registered_practice_refs
-    ORGANISATION ||--o{ EPISODE_OF_CARE : publisher_managing_author_refs
-    ORGANISATION ||--o{ ENCOUNTER : publisher_provider_author_refs
-    ORGANISATION ||--o{ OBSERVATION : publisher_provider_author_refs
-    ORGANISATION ||--o{ ALLERGY_INTOLERANCE : publisher_provider_author_refs
-    ORGANISATION ||--o{ DIAGNOSTIC_ORDER : publisher_provider_author_refs
-    ORGANISATION ||--o{ PROCEDURE_REQUEST : publisher_provider_author_refs
-    ORGANISATION ||--o{ REFERRAL_REQUEST : publisher_author_refs
-    ORGANISATION ||--o{ MEDICATION_STATEMENT : publisher_provider_author_refs
-    ORGANISATION ||--o{ MEDICATION_ORDER : publisher_provider_author_refs
-```
+These columns hold the ID of a code in [Concept](codes/Concept.md).
 
-## Notes
+| Table | Columns that join to Concept |
+| --- | --- |
+| [Allergy_Intolerance](care-events/Allergy_Intolerance.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`ALLERGY_INTOLERANCE_SOURCE_CONCEPT_ID` |
+| [Appointment](appointments/Appointment.md) | `APPOINTMENT_STATUS_SOURCE_CONCEPT_ID`<br>`BOOKING_METHOD_SOURCE_CONCEPT_ID`<br>`CONTACT_MODE_SOURCE_CONCEPT_ID` |
+| [Concept_Map](codes/Concept_Map.md) | `SOURCE_CONCEPT_ID`<br>`TARGET_CONCEPT_ID` |
+| [Diagnostic_Order](care-events/Diagnostic_Order.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`RESULT_MEASUREMENT_UNITS_SOURCE_CONCEPT_ID`<br>`DIAGNOSTIC_ORDER_SOURCE_CONCEPT_ID`<br>`EPISODICITY_SOURCE_CONCEPT_ID` |
+| [Encounter](care-events/Encounter.md) | `ENCOUNTER_SOURCE_CONCEPT_ID`<br>`CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` |
+| [Episode_Of_Care](care-events/Episode_Of_Care.md) | `EPISODE_TYPE_SOURCE_CONCEPT_ID`<br>`EPISODE_STATUS_SOURCE_CONCEPT_ID` |
+| [Location](organisations-and-staff/Location.md) | `LOCATION_TYPE_SOURCE_CONCEPT_ID` |
+| [Location_Contact](organisations-and-staff/Location_Contact.md) | `CONTACT_TYPE_SOURCE_CONCEPT_ID` |
+| [Medication_Order](care-events/Medication_Order.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`MEDICATION_ORDER_SOURCE_CONCEPT_ID` |
+| [Medication_Statement](care-events/Medication_Statement.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`AUTHORISATION_TYPE_SOURCE_CONCEPT_ID`<br>`MEDICATION_STATEMENT_SOURCE_CONCEPT_ID` |
+| [Observation](care-events/Observation.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`RESULT_VALUE_UNITS_SOURCE_CONCEPT_ID`<br>`OBSERVATION_SOURCE_CONCEPT_ID`<br>`EPISODICITY_SOURCE_CONCEPT_ID` |
+| [Organisation](organisations-and-staff/Organisation.md) | `PRIMARY_LOCATION_TYPE_SOURCE_CONCEPT_ID` |
+| [Patient](people/Patient.md) | `GENDER_SOURCE_CONCEPT_ID`<br>`ETHNICITY_SOURCE_CONCEPT_ID` |
+| [Patient_Address](people/Patient_Address.md) | `ADDRESS_TYPE_SOURCE_CONCEPT_ID` |
+| [Patient_Contact](people/Patient_Contact.md) | `CONTACT_TYPE_SOURCE_CONCEPT_ID` |
+| [Procedure_Request](care-events/Procedure_Request.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`PROCEDURE_REQUEST_SOURCE_CONCEPT_ID` |
+| [Referral_Request](care-events/Referral_Request.md) | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID`<br>`REFERRAL_REQUEST_PRIORITY_SOURCE_CONCEPT_ID`<br>`REFERRAL_REQUEST_TYPE_SOURCE_CONCEPT_ID`<br>`REFERRAL_REQUEST_SPECIALTY_SOURCE_CONCEPT_ID`<br>`REFERRAL_REQUEST_SOURCE_CONCEPT_ID` |
 
-- [Flag](care-events/Flag.md) is not shown because its schema page does not yet document columns or foreign-key relationships.
-- [National_Data_Opt_Out](people/National_Data_Opt_Out.md) links to [Patient](people/Patient.md) through alternate patient keys (`SK_PATIENT_ID` or `NHS_NUMBER`) rather than the standard `ID` column.
-- Repeated `Organisation` and `Concept` references are grouped in the diagram labels to keep the schema-wide view readable. The individual table pages remain the source of truth for exact FK column names.
+## Organisations
+
+These columns hold the ID of an [Organisation](organisations-and-staff/Organisation.md). For what publisher, provider and author mean, see [How to read the tables](how-to-read-the-tables.md#provider-author-publisher-organisation-id).
+
+| Table | Columns that join to Organisation |
+| --- | --- |
+| [Allergy_Intolerance](care-events/Allergy_Intolerance.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Appointment](appointments/Appointment.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Appointment_Practitioner](appointments/Appointment_Practitioner.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Diagnostic_Order](care-events/Diagnostic_Order.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Encounter](care-events/Encounter.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Episode_Of_Care](care-events/Episode_Of_Care.md) | `PUBLISHER_ORGANISATION_ID`<br>`MANAGING_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Flag](care-events/Flag.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Location](organisations-and-staff/Location.md) | `MANAGING_ORGANISATION_ID` |
+| [Medication_Order](care-events/Medication_Order.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Medication_Statement](care-events/Medication_Statement.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Observation](care-events/Observation.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Organisation](organisations-and-staff/Organisation.md) | `PARENT_ORGANISATION_ID` |
+| [Patient](people/Patient.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID`<br>`REGISTERED_PRACTICE_ORGANISATION_ID` |
+| [Patient_Address](people/Patient_Address.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Practitioner](organisations-and-staff/Practitioner.md) | `PUBLISHER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Practitioner_In_Role](organisations-and-staff/Practitioner_In_Role.md) | `PUBLISHER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID`<br>`EMPLOYER_ORGANISATION_ID` |
+| [Procedure_Request](care-events/Procedure_Request.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Referral_Request](care-events/Referral_Request.md) | `PUBLISHER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Schedule](appointments/Schedule.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |
+| [Schedule_Practitioner](appointments/Schedule_Practitioner.md) | `PUBLISHER_ORGANISATION_ID`<br>`PROVIDER_ORGANISATION_ID`<br>`AUTHOR_ORGANISATION_ID` |

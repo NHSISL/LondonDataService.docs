@@ -1,4 +1,9 @@
-# Migrating to OLIDS
+---
+title: Moving from Compass
+description: How to move your analysis from Compass, the Discovery Data Service schema, to OLIDS.
+sidebar:
+  order: 5
+---
 
 This folder contains guidance and resources to help you transition from other dataset schemas (such as Compass from Discovery Data Services) to the **One London Integrated Data Set (OLIDS)**.
 
@@ -24,8 +29,8 @@ You'll find that the core entities (patients, episodes, diagnoses, etc.) exist i
 ### 1. Understand the OLIDS Data Model
 
 Review the available documentation to familiarize yourself with the OLIDS structure:
-- **[Schema Documentation](../../../src/content/docs/olids/tables/index.md)** - Descriptions of all tables and their fields
-- **[Source Data](../Source-data/)** - Understanding what data is available and where it originates
+- **[Schema Documentation](../tables/index.md)** - Descriptions of all tables and their fields
+- **[Source Data](gp-systems-covered.md)** - Understanding what data is available and where it originates
 
 ### 2. Map Your Current Queries
 
@@ -52,4 +57,4 @@ Once you've validated a few key queries:
 
 | Resource | Purpose |
 |----------|---------|
-| [known deviations from DDS](./known-deviations-from-DDS.md) | A list of known variances when migrating from Compass / DDS |
+| [known deviations from DDS](known-differences-from-compass.md) | A list of known variances when migrating from Compass / DDS |

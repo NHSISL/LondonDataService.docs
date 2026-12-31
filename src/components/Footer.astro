@@ -1,9 +1,17 @@
 ---
-// Starlight's footer, plus a script that every page needs.
+// Starlight's footer, plus the accessibility statement and a script that every page needs.
 import Footer from '@astrojs/starlight/components/Footer.astro';
 ---
 
 <Footer />
+<p class="site-links"><a href={`${import.meta.env.BASE_URL}/accessibility/`}>Accessibility statement</a></p>
+
+<style>
+  .site-links {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+</style>
 
 <script>
   // Lets someone using a keyboard reach a wide table, diagram or code block, so they can scroll it sideways.

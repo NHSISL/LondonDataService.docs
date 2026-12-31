@@ -41,9 +41,9 @@ A Patient may have multiple ways to be contacted with different uses or applicab
 | --- | --- | --- | --- | --- |
 | [Patient](Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | CONTACT_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `CONTACT_TYPE_SOURCE_CONCEPT_ID` | CONCEPT_ID | |
 
 ## Notes

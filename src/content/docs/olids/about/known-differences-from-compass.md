@@ -1,4 +1,9 @@
-# Known deviations from Discovery Data Services (DDS) / Compass
+---
+title: Known differences from Compass
+description: Differences between OLIDS and Compass that are known, and are not planned to be closed.
+sidebar:
+  order: 6
+---
 
 Users in North East London ICB, West and North London ICB and South East London ICB will be migrating their consumption of GP data away from the Compass schema delivered through Discovery Data Services (DDS) and over to the OLIDS schema delivered by London Data Services (LDS).
 

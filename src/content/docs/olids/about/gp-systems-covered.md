@@ -1,4 +1,9 @@
-# London Data Service: supported GP source systems
+---
+title: GP systems covered
+description: Which GP clinical systems the London Data Service takes data from, and how a new one is added.
+sidebar:
+  order: 2
+---
 
 *Status as at 30 December 2026.*
 
@@ -18,6 +23,16 @@ The London Data Service (LDS) ingests, standardises and securely distributes GP 
 A small number of community and health data flows are also included, where they follow the same IM1 ingestion pattern.
 
 **Vision**, a legacy GP clinical system, was considered and excluded when the service was established. ICBs were advised at the time that other new or emerging suppliers would not be included automatically, and would need a separate, formally scoped process.
+
+### Specifications and mappings
+
+| System | Specification | Mapping to OLIDS |
+| --- | --- | --- |
+| EMIS Web (Optum) | [Source tables (v8.2)](../how-olids-is-built/emis/source-tables.md) | [How it maps to OLIDS](../how-olids-is-built/emis/how-it-maps-to-olids.md) |
+| TPP SystmOne | Not yet published here | Not yet published here |
+| Medicus | [Source tables (draft)](../how-olids-is-built/medicus/source-tables.md) | [How it will map to OLIDS (draft)](../how-olids-is-built/medicus/how-it-will-map-to-olids.md) |
+
+Specifications are those supplied by the data publisher or supplier.
 
 ---
 

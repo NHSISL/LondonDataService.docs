@@ -1,31 +1,8 @@
-OntoServer User Guide
-=====================
-
-Contents:
----------
-
-Part | Topic
----- | -----
-**1** | [Introduction](#introduction)
-1.1  | Code System
-1.2  | Value Set 
-1.3  | Concept Map
-**2** | [Snapper](#snapper)
-2.1  | Creating a code system
-2.2  | Creating a value set 
-2.3  | Creating a Concept Map
-2.4  | Creating a concept map in Snapper: Author
-2.5  | Creating a concept map in Snapper: Map
-2.6  | Searching in Snapper
-**3** | [Shrimp](#shrimp)
-3.1  | Expression Constraint Language
-3.2  | Building SNOMED-CT Expressions
-**4** | [APIs](#apis)
-**5** | [Appendices](#appendices)
-5.1  | Appendix 1
-5.2  | Appendix 2
-5.3  | Appendix 3
-
+---
+title: Using Ontoserver
+description: How to find, create and map clinical codes with the OneLondon terminology server.
+sidebar:
+  order: 1
 ---
 
 ## Introduction

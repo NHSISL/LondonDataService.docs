@@ -1,40 +1,12 @@
-# Medicus to OLIDS: transform guide and column mapping
+---
+title: How Medicus will map to OLIDS
+description: The planned table and column mapping from Medicus to OLIDS. This is a draft.
+sidebar:
+  label: How it will map to OLIDS
+  order: 4
+---
 
 Draft, 30 December 2026. It assumes each Medicus table is already ingested and sequenced as an SCD2-like table.
-
-Contents:
-
-- [Medicus to OLIDS: transform guide and column mapping](#medicus-to-olids-transform-guide-and-column-mapping)
-  - [Basis](#basis)
-  - [1. Table routing](#1-table-routing)
-  - [2. Sequenced layer prerequisites](#2-sequenced-layer-prerequisites)
-  - [3. Transform conventions](#3-transform-conventions)
-  - [4. Concepts](#4-concepts)
-  - [5. Decisions needed](#5-decisions-needed)
-  - [6. Profile before building](#6-profile-before-building)
-  - [7. Suggested build order](#7-suggested-build-order)
-  - [8. Column mapping](#8-column-mapping)
-    - [Organisation](#organisation)
-    - [Location](#location)
-    - [Practitioner](#practitioner)
-    - [Practitioner\_In\_Role](#practitioner_in_role)
-    - [Patient](#patient)
-    - [Patient\_Person](#patient_person)
-    - [Patient\_Address](#patient_address)
-    - [Patient\_Contact](#patient_contact)
-    - [Episode\_Of\_Care](#episode_of_care)
-    - [Encounter](#encounter)
-    - [Observation](#observation)
-    - [Allergy\_Intolerance](#allergy_intolerance)
-    - [Medication\_Statement](#medication_statement)
-    - [Medication\_Order](#medication_order)
-    - [Referral\_Request](#referral_request)
-    - [Appointment](#appointment)
-    - [Appointment\_Practitioner](#appointment_practitioner)
-    - [Schedule](#schedule)
-    - [Schedule\_Practitioner](#schedule_practitioner)
-  - [Medicus data with no OLIDS home](#medicus-data-with-no-olids-home)
-
 
 ## Basis
 

@@ -64,6 +64,10 @@
   overflow-wrap: anywhere;
 }
 
+.sl-markdown-content td:first-child:has(> code:only-child) {
+  max-width: 18rem;
+}
+
 /* Mermaid's own dark theme is too faint to read, and its styles use an ID, so these must be !important. */
 :root[data-theme='dark'] pre.mermaid :is(.edgeLabel, .edgeLabel p, .labelBkg) {
   color: white !important;

@@ -1,0 +1,6 @@
+label: Medicus
+order: 3
+collapsed: true
+badge:
+  text: Draft
+  variant: caution

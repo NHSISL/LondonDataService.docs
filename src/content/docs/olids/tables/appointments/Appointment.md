@@ -91,12 +91,12 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Organisation](../organisations-and-staff/Organisation.md) | Join | LDS_BUSINESS_ID_ORGANISATION | ID | |
-| [Patient](../people/Patient.md) | Join | LDS_BUSINESS_ID_PATIENT | ID | |
-| [Patient_Person](../people/Patient_Person.md) | Join | LDS_BUSINESS_ID_PATIENT | PATIENT_ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | Join | `LDS_BUSINESS_ID_ORGANISATION` | ID | |
+| [Patient](../people/Patient.md) | Join | `LDS_BUSINESS_ID_PATIENT` | ID | |
+| [Patient_Person](../people/Patient_Person.md) | Join | `LDS_BUSINESS_ID_PATIENT` | PATIENT_ID | |
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
 | [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
-| [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md) | FK | PRACTITIONER_IN_ROLE_ID | ID | |
+| [Practitioner_In_Role](../organisations-and-staff/Practitioner_In_Role.md) | FK | `PRACTITIONER_IN_ROLE_ID` | ID | |
 | [Organisation](../organisations-and-staff/Organisation.md) | FK | ORGANISATION_ID | ID | |
 | [Schedule](Schedule.md) | FK | SCHEDULE_ID | ID | |
 

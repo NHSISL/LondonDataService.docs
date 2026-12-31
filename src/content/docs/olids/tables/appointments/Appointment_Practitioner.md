@@ -65,9 +65,9 @@ erDiagram
 | [Appointment](Appointment.md)   | FK                | APPOINTMENT_ID            | ID          |       |
 | [Patient](../people/Patient.md)           | FK                | PATIENT_ID                | ID          |       |
 | [Person](../people/Person.md)             | FK                | PERSON_ID                 | ID          |       |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK                | PUBLISHER_ORGANISATION_ID | ID          |       |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK                | PROVIDER_ORGANISATION_ID  | ID          |       |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK                | AUTHOR_ORGANISATION_ID    | ID          |       |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK                | `PUBLISHER_ORGANISATION_ID` | ID          |       |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK                | `PROVIDER_ORGANISATION_ID`  | ID          |       |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK                | `AUTHOR_ORGANISATION_ID`    | ID          |       |
 
 ## Related tables
 

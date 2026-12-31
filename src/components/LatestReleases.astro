@@ -1,0 +1,22 @@
+---
+// Links to the newest release note of each OLIDS component. It reads the release-notes folders, so adding a
+// release note there is enough to update every page that uses this.
+import { getCollection } from 'astro:content';
+
+const versionIn = (path: string) => /v([\d.]+)\.md$/.exec(path)?.[1];
+const byVersion = new Intl.Collator('en', { numeric: true });
+
+const latest = new Map<string, { id: string; title: string; version: string }>();
+for (const { id, data, filePath } of await getCollection('docs')) {
+  const component = /^olids\/release-notes\/([^/]+)\//.exec(id)?.[1];
+  const version = filePath && versionIn(filePath);
+  if (!component || !version) continue;
+  const newest = latest.get(component);
+  if (!newest || byVersion.compare(version, newest.version) > 0) latest.set(component, { id, title: data.title, version });
+}
+const releases = [...latest.values()].sort((a, b) => a.title.localeCompare(b.title));
+---
+
+<ul>
+  {releases.map(({ id, title }) => <li><a href={`${import.meta.env.BASE_URL}/${id}/`}>{title}</a></li>)}
+</ul>

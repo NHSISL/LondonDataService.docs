@@ -1,43 +1,14 @@
-# Medicus bulk extract: schema
+---
+title: Medicus source tables
+description: The files, tables and columns in the Medicus bulk extract. This is a draft.
+sidebar:
+  label: Source tables
+  order: 2
+---
 
 This is a condensed reference in our own words, the original reference material published by Medicus remains authoritative: [https://build.medicus.health/bulk-data-extracts/schema/](https://build.medicus.health/bulk-data-extracts/schema/)
 
 Last updated: 30th December 2026
-
-Contents:
-
-- [Medicus bulk extract: schema](#medicus-bulk-extract-schema)
-  - [Files and format](#files-and-format)
-  - [Delta behaviour](#delta-behaviour)
-  - [Common conventions](#common-conventions)
-  - [Identifiable data: columns to tag](#identifiable-data-columns-to-tag)
-    - [Patient data](#patient-data)
-    - [Staff data: excluded](#staff-data-excluded)
-  - [patient](#patient)
-  - [patient-registration](#patient-registration)
-  - [coded-entry](#coded-entry)
-  - [prescription](#prescription)
-  - [prescription-issue](#prescription-issue)
-  - [outbound-referral](#outbound-referral)
-  - [appointment](#appointment)
-  - [appointment-practitioner](#appointment-practitioner)
-  - [appointment-container](#appointment-container)
-  - [appointment-service](#appointment-service)
-  - [appointment-type](#appointment-type)
-  - [site](#site)
-  - [room](#room)
-  - [clinical-case](#clinical-case)
-  - [clinical-case-type](#clinical-case-type)
-  - [encounter](#encounter)
-  - [staff](#staff)
-  - [staff-professional-identifier](#staff-professional-identifier)
-  - [job-role](#job-role)
-  - [job-role-assignment](#job-role-assignment)
-  - [team](#team)
-  - [team-membership](#team-membership)
-  - [commissioned-service](#commissioned-service)
-  - [scheduled-activity](#scheduled-activity)
-
 
 ## Files and format
 

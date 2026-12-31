@@ -1,16 +1,22 @@
-# Medicus source data
+---
+title: Medicus
+description: The Medicus bulk extract, and how it will be turned into OLIDS. This is a draft.
+sidebar:
+  label: Overview
+  order: 1
+---
 
 Information about the Medicus bulk extract and how it will be transformed into the One London Integrated Data Set (OLIDS).
 
-Medicus is an agreed LDS variation and onboarding is underway. These documents are design material: nothing in them has yet been validated against real Medicus data. For status and dates, see [Supported source systems](../supported-source-systems.md).
+Medicus is an agreed LDS variation and onboarding is underway. These documents are design material: nothing in them has yet been validated against real Medicus data. For status and dates, see [Supported source systems](../../about/gp-systems-covered.md).
 
 ## Contents
 
 | Document | What it covers |
 | --- | --- |
-| [Schema](Medicus-schema.md) | Files, delta behaviour, tables and columns of the bulk extract |
-| [Table relationships](Medicus-table-relationships.md) | Diagrams of how the tables join, with the main join traps |
-| [Transform guide](Medicus-to-OLIDS-transform-guide.md) | Table and column mapping to OLIDS, transform conventions and open decisions |
+| [Schema](source-tables.md) | Files, delta behaviour, tables and columns of the bulk extract |
+| [Table relationships](how-the-tables-join.md) | Diagrams of how the tables join, with the main join traps |
+| [Transform guide](how-it-will-map-to-olids.md) | Table and column mapping to OLIDS, transform conventions and open decisions |
 
 ## Things to know
 

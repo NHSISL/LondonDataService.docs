@@ -1,4 +1,10 @@
-# EMIS to OLIDS transformations
+---
+title: How EMIS maps to OLIDS
+description: How EMIS source tables and columns become OLIDS tables and columns.
+sidebar:
+  label: How it maps to OLIDS
+  order: 3
+---
 
 ## Overview
 

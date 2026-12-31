@@ -1,4 +1,9 @@
-# Contribution code of conduct
+---
+title: Code of conduct
+description: What we expect of everyone who takes part, and how to report a problem.
+sidebar:
+  order: 4
+---
 
 **This code of conduct outlines expectations for participation in our open source communities, as well as steps for reporting unacceptable behavior. We are committed to providing a welcoming and inspiring community for all. People violating this code of conduct may be banned from the community.**
 

@@ -111,13 +111,13 @@ erDiagram
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
 | [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
 | [Encounter](Encounter.md) | FK | ENCOUNTER_ID | ID | |
-| [Observation](Observation.md) | SELF | PARENT_OBSERVATION_ID | ID | self-join as parent in hierarchy |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | RESULT_VALUE_UNIT_CONCEPT_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | OBSERVATION_SOURCE_CONCEPT_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | EPISODICITY_CONCEPT_ID | ID | |
+| [Observation](Observation.md) | SELF | `PARENT_OBSERVATION_ID` | ID | self-join as parent in hierarchy |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `RESULT_VALUE_UNIT_CONCEPT_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `OBSERVATION_SOURCE_CONCEPT_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `EPISODICITY_CONCEPT_ID` | ID | |
 
 ## Notes

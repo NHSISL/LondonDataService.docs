@@ -1,4 +1,9 @@
-# 1. CDS Extended properties
+---
+title: CDS extended properties
+description: SQL that works out extra properties from the Commissioning Data Sets (CDS).
+sidebar:
+  order: 1
+---
 
 ## 1.1. Version history
 
@@ -12,4 +17,4 @@ This folder provides the coding to derive extended properties from commissioning
 
 ## 1.3. Helpful links
 
-
+- [CDS extended properties SQL](cds-extended-properties/CDS%20extended%20properties.sql)

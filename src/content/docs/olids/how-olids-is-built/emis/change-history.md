@@ -1,15 +1,12 @@
-# EMIS dataset schema change history
+---
+title: EMIS change history
+description: What changed in each version of the EMIS extract, as reported by EMIS.
+sidebar:
+  label: Change history
+  order: 5
+---
 
 The following change history is provided as reported by EMIS.
-
-## Contents
-
-- [EMIS dataset schema change history](#emis-dataset-schema-change-history)
-  - [Contents](#contents)
-  - [Version 5.2 - 5.5](#version-5.2---5.5)
-  - [Version 6.0](#version-6.0)
-  - [Version 7.0 - 7.1](#version-7.0---7.1)
-  - [Version 8.0 - 8.2](#version-8.0---8.2)
 
 ## Version 5.2 - 5.5
 

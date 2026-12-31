@@ -11,10 +11,12 @@ const link = (url) => resolveFileLink(url, `${pages}/olids/tables/people/Patient
 test('turns a file into the address of its page', () => {
   assert.equal(link('Person.md'), '/site/olids/tables/people/person/');
   assert.equal(link('../index.md#tables'), '/site/olids/tables/#tables');
-  assert.equal(link('../../../index.md'), '/site/');
+  assert.equal(link('../../../index.mdx'), '/site/');
+  assert.equal(link('../../release-notes/tpp-olids/v2.4.1.md'), '/site/olids/release-notes/tpp-olids/v241/');
 });
 
-test('links to GitHub for a file that is not a page', () => {
+test('links to GitHub for a file or folder that is not a page', () => {
+  assert.equal(link('../../../../../../tests'), 'https://example.com/repo/tree/main/tests');
   assert.equal(link('../../../../../../LICENSE'), 'https://example.com/repo/blob/main/LICENSE');
 });
 

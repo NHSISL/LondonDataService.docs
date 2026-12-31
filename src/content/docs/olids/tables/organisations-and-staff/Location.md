@@ -55,8 +55,8 @@ erDiagram
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Organisation](Organisation.md) | FK | MANAGING_ORGANISATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | LOCATION_TYPE_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Organisation](Organisation.md) | FK | `MANAGING_ORGANISATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `LOCATION_TYPE_SOURCE_CONCEPT_ID` | CONCEPT_ID | |
 | [Location_Contact](Location_Contact.md) | JOIN | ID | LOCATION_ID | \<Location contact to be added> |
 
 ## Notes

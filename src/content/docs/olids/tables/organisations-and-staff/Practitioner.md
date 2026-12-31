@@ -48,8 +48,8 @@ The Practitioner resource is used for anyone involved in the provision of care o
 
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
-| [Organisation](Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | - |
-| [Organisation](Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | - |
+| [Organisation](Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | - |
+| [Organisation](Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | - |
 
 ## Notes
 

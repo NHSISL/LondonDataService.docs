@@ -1,22 +1,9 @@
-# Transforming patients to persons
-
-- [Transforming patients to persons](#transforming-patients-to-persons)
-  - [📖 Overview](#%F0%9F%93%96-overview)
-  - [➡️ Sources](#%E2%9E%A1%EF%B8%8F-sources)
-    - [❓ Why use PDS](#%E2%9D%93-why-use-pds)
-  - [⛓️ Constraints and requirements](#%E2%9B%93%EF%B8%8F-constraints-and-requirements)
-    - [🔃 Asynchronous response management and PERSON "Stubs"](#%F0%9F%94%83-asynchronous-response-management-and-person-%22stubs%22)
-    - [👁️‍🗨️ PDS response types](#%F0%9F%91%81%EF%B8%8F%E2%80%8D%F0%9F%97%A8%EF%B8%8F-pds-response-types)
-    - [📚 Allocation](#%F0%9F%93%9A-allocation)
-    - [👥 Visibility of PDS responses for departed patients](#%F0%9F%91%A5-visibility-of-pds-responses-for-departed-patients)
-  - [🏗️ `PERSON` construction general process](#%F0%9F%8F%97%EF%B8%8F-%60person%60-construction-general-process)
-  - [🔗 General linking process](#%F0%9F%94%97-general-linking-process)
-  - [📚 Allocation logic](#%F0%9F%93%9A-allocation-logic)
-  - [🎞️ Scenarios](#%F0%9F%8E%9E%EF%B8%8F-scenarios)
-    - [1️⃣ scenario 1: simple pathway of a new patient with eventual PDS "matched" response](#%31%EF%B8%8F%E2%83%A3%2D%73%63%65%6E%61%72%69%6F%2D%31%3A%2D%73%69%6D%70%6C%65%2D%70%61%74%68%77%61%79%2D%6F%66%2D%61%2D%6E%65%77%2D%70%61%74%69%65%6E%74%2D%77%69%74%68%2D%65%76%65%6E%74%75%61%6C%2D%70%64%73%2D%22%6D%61%74%63%68%65%64%22%2D%72%65%73%70%6F%6E%73%65)
-    - [2️⃣ scenario 2: patient receives a PDS response with a differing NHS number](#%32%EF%B8%8F%E2%83%A3%2D%73%63%65%6E%61%72%69%6F%2D%32%3A%2D%70%61%74%69%65%6E%74%2D%72%65%63%65%69%76%65%73%2D%61%2D%70%64%73%2D%72%65%73%70%6F%6E%73%65%2D%77%69%74%68%2D%61%2D%64%69%66%66%65%72%69%6E%67%2D%6E%68%73%2D%6E%75%6D%62%65%72)
-    - [3️⃣ scenario 3: PDS response returns a 'NO MATCH' response type](#%33%EF%B8%8F%E2%83%A3%2D%73%63%65%6E%61%72%69%6F%2D%33%3A%2D%70%64%73%2D%72%65%73%70%6F%6E%73%65%2D%72%65%74%75%72%6E%73%2D%61%2D%27%6E%6F%2D%6D%61%74%63%68%27%2D%72%65%73%70%6F%6E%73%65%2D%74%79%70%65)
-    - [4️⃣ scenario 4: Patient moves practice](#%34%EF%B8%8F%E2%83%A3%2D%73%63%65%6E%61%72%69%6F%2D%34%3A%2D%70%61%74%69%65%6E%74%2D%6D%6F%76%65%73%2D%70%72%61%63%74%69%63%65)
+---
+title: Matching patients to people
+description: How patient records are linked to people using the Personal Demographics Service (PDS), with worked examples.
+sidebar:
+  order: 1
+---
 
 ## 📖 Overview
 
@@ -179,7 +166,7 @@ WHERE EXISTS
 
 The logic for allocating `PERSON` will require a different logic that ensures that each subscriber receives only the subset of `PERSON` record-versions applicable to their set of `PATIENT` records. This can be deduces by joining onto the bridging table `PATIENT_PERSON`.
 
-![patient-person allocation](assets/patient-person-allocation-step02.JPG)]
+![patient-person allocation](assets/patient-person-allocation-step02.JPG)
 
 The Logic will be of the form:
 
@@ -446,3 +433,7 @@ This ensures that the subscriber is only sighted on the version of the person re
 
 > [!NOTE]
 > A fix is being planned to limit PDS trace requests to active patients only. Once implemented, this change would reduce the likelihood of a scenario in which a rebulk would allow a PDS trace of historically deducted patients to become visible to the subscriber of that publishers data.
+
+## Download
+
+[Slides that explain how patients are matched to people](assets/patient-person%20explanation.pptx) (PowerPoint)

@@ -1,24 +1,16 @@
-# 1. HRG Consistency Analysis: PGISUS vs. Unified SUS - SQL Scripts
+---
+title: "PGISUS and Unified SUS: comparison scripts"
+description: SQL scripts that compare HRG codes between PGISUS and Unified SUS, and how to use them.
+sidebar:
+  label: "Comparison with Unified SUS: scripts"
+  order: 2
+---
 
 ## 1.1. version history
 
 | **Ver.** | **Date**    | **Revised By**  | **Status**    | **Comments**         |
 | :------- | :---------- | :-------------- | :------------ | :------------------- |
 | 0.1      | 23/05/2025  | Sridhar Peddi | ![Live](https://img.shields.io/badge/Status-Live-green) | Shared by South West London ICB |
-
-## 1.2. Contents
-
-- [1. HRG Consistency Analysis: PGISUS vs. Unified SUS - SQL Scripts](#%31%2E%2D%68%72%67%2D%63%6F%6E%73%69%73%74%65%6E%63%79%2D%61%6E%61%6C%79%73%69%73%3A%2D%70%67%69%73%75%73%2D%76%73%2E%2D%75%6E%69%66%69%65%64%2D%73%75%73%2D%2D%2D%73%71%6C%2D%73%63%72%69%70%74%73)
-  - [1.1. version history](#%31%2E%31%2E%2D%76%65%72%73%69%6F%6E%2D%68%69%73%74%6F%72%79)
-  - [1.2. Contents](#%31%2E%32%2E%2D%63%6F%6E%74%65%6E%74%73)
-  - [1.3. Overview](#%31%2E%33%2E%2D%6F%76%65%72%76%69%65%77)
-  - [1.4. Scripts Included](#%31%2E%34%2E%2D%73%63%72%69%70%74%73%2D%69%6E%63%6C%75%64%65%64)
-  - [1.5. Before You Start](#%31%2E%35%2E%2D%62%65%66%6F%72%65%2D%79%6F%75%2D%73%74%61%72%74)
-  - [1.6. How to Use](#%31%2E%36%2E%2D%68%6F%77%2D%74%6F%2D%75%73%65)
-  - [1.7. Understanding the Output:](#%31%2E%37%2E%2D%75%6E%64%65%72%73%74%61%6E%64%69%6E%67%2D%74%68%65%2D%6F%75%74%70%75%74%3A)
-    - [1.7.1. `...aggregated_comparison...sql`](#%31%2E%37%2E%31%2E%2D%60%2E%2E%2E%61%67%67%72%65%67%61%74%65%64%5F%63%6F%6D%70%61%72%69%73%6F%6E%2E%2E%2E%73%71%6C%60)
-    - [1.7.2. `...top_mismatched_hrg_pairs...sql`](#%31%2E%37%2E%32%2E%2D%60%2E%2E%2E%74%6F%70%5F%6D%69%73%6D%61%74%63%68%65%64%5F%68%72%67%5F%70%61%69%72%73%2E%2E%2E%73%71%6C%60)
-
 
 ## 1.3. Overview
 

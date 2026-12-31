@@ -1,27 +1,16 @@
-# 1. PGISUS vs. Unified SUS (SWL Trusts only)
+---
+title: "PGISUS and Unified SUS: findings"
+description: How well HRG codes match between PGISUS and Unified SUS for South West London trusts.
+sidebar:
+  label: "Comparison with Unified SUS: findings"
+  order: 3
+---
 
 ## 1.1. version history
 
 | **Ver.** | **Date**    | **Revised By**  | **Status**    | **Comments**         |
 | :------- | :---------- | :-------------- | :------------ | :------------------- |
 | 0.1      | 23/05/2025  | Sridhar Peddi | ![Live](https://img.shields.io/badge/Status-Live-green) | Shared by South West London ICB |
-
-## 1.2. Contents
-
-- [1. PGISUS vs. Unified SUS (SWL Trusts only)](#%31%2E%2D%70%67%69%73%75%73%2D%76%73%2E%2D%75%6E%69%66%69%65%64%2D%73%75%73%2D%28%73%77%6C%2D%74%72%75%73%74%73%2D%6F%6E%6C%79%29)
-  - [1.1. version history](#%31%2E%31%2E%2D%76%65%72%73%69%6F%6E%2D%68%69%73%74%6F%72%79)
-  - [1.2. Contents](#%31%2E%32%2E%2D%63%6F%6E%74%65%6E%74%73)
-  - [1.1. Summary](#%31%2E%31%2E%2D%73%75%6D%6D%61%72%79)
-  - [1.2. General Indication](#%31%2E%32%2E%2D%67%65%6E%65%72%61%6C%2D%69%6E%64%69%63%61%74%69%6F%6E)
-  - [1.3. Trends Over Time](#%31%2E%33%2E%2D%74%72%65%6E%64%73%2D%6F%76%65%72%2D%74%69%6D%65)
-  - [1.4. Trust-Level Detail (2024/2025 Focus)](#%31%2E%34%2E%2D%74%72%75%73%74%2D%6C%65%76%65%6C%2D%64%65%74%61%69%6C%2D%28%32%30%32%34%2F%32%30%32%35%2D%66%6F%63%75%73%29)
-    - [1.4.1. Outpatients](#%31%2E%34%2E%31%2E%2D%6F%75%74%70%61%74%69%65%6E%74%73)
-    - [1.4.2. Inpatients](#%31%2E%34%2E%32%2E%2D%69%6E%70%61%74%69%65%6E%74%73)
-  - [1.5. Understanding the Differences](#%31%2E%35%2E%2D%75%6E%64%65%72%73%74%61%6E%64%69%6E%67%2D%74%68%65%2D%64%69%66%66%65%72%65%6E%63%65%73)
-  - [1.6. Summary and Next Steps](#%31%2E%36%2E%2D%73%75%6D%6D%61%72%79%2D%61%6E%64%2D%6E%65%78%74%2D%73%74%65%70%73)
-    - [1.6.1. Key Points](#%31%2E%36%2E%31%2E%2D%6B%65%79%2D%70%6F%69%6E%74%73)
-    - [1.6.2. Next Steps](#%31%2E%36%2E%32%2E%2D%6E%65%78%74%2D%73%74%65%70%73)
-
 
 ## 1.1. Summary
 

@@ -1,11 +1,10 @@
-# Optum EMIS data: questions and answers
-
-## Contents
-
-- [Data content - operational](#data-content---operational)
-    - [Q: Are rebulks required to capture transferred patient-history](#question-are-rebulks-required-to-capture-patient-history-of-transferred-patients)
-    - [Q: Patients covered by EMIS IM1 feeds](#question-patients-covered-by-emis-im1-feeds)
-    - [Q: Are schema changes applied simultaneously]
+---
+title: EMIS questions and answers
+description: Answers from Optum about what the EMIS data contains and how it is supplied.
+sidebar:
+  label: Questions and answers
+  order: 4
+---
 
 ## Data content - operational
 

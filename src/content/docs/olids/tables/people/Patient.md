@@ -87,10 +87,10 @@ The data in the Resource covers the "who" information about the patient: its att
 | Related Table | Relationship Type | Local Key | Related Key | Notes |
 | --- | --- | --- | --- | --- |
 | [Person](Person.md) | FK | PERSON_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | REGISTERED_PRACTICE_ORGANISATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | GENDER_SOURCE_CONCEPT_ID | CONCEPT_ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID | |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `REGISTERED_PRACTICE_ORGANISATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `GENDER_SOURCE_CONCEPT_ID` | CONCEPT_ID | |
 
 ## Notes

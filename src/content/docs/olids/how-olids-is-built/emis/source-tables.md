@@ -1,45 +1,10 @@
-# EMIS source specification (version 8.2)
-
-- [EMIS source specification (version 8.2)](#emis-source-specification-(version-8.2))
-  - [Table inventory](#table-inventory)
-  - [Table schema](#table-schema)
-    - [Admin\_Location](#admin_location)
-    - [Admin\_Organisation](#admin_organisation)
-      - [Entity Relations: Admin\_Organisation](#entity-relations%3A-admin_organisation)
-    - [Admin\_OrganisationLocation](#admin_organisationlocation)
-    - [Admin\_Patient](#admin_patient)
-      - [Entity Relations: Admin\_Patient](#entity-relations%3A-admin_patient)
-    - [Admin\_PatientHistory](#admin_patienthistory)
-    - [Admin\_UserInRole](#admin_userinrole)
-      - [Entity Relations: Admin\_UserInRole](#entity-relations%3A-admin_userinrole)
-    - [Agreements\_SharingOrganisation](#agreements_sharingorganisation)
-      - [Entity Relations: Agrements\_SharingOrganisation](#entity-relations%3A-agrements_sharingorganisation)
-    - [Appointment\_Session](#appointment_session)
-      - [Entity Relations: Appointment\_Session](#entity-relations%3A-appointment_session)
-    - [Appointment\_SessionUser](#appointment_sessionuser)
-      - [Entity Relations: Appointment\_SessionUser](#entity-relations%3A-appointment_sessionuser)
-    - [Appointment\_Slot](#appointment_slot)
-      - [Entity relations: Appointment\_Slot](#entity-relations%3A-appointment_slot)
-    - [Audit\_PatientAudit](#audit_patientaudit)
-      - [Entity relations: Audit\_PatientAudit](#entity-relations%3A-audit_patientaudit)
-    - [Audit\_RegistrationAudit](#audit_registrationaudit)
-      - [Entity relations: Audit\_RegistrationAudit](#entity-relations%3A-audit_registrationaudit)
-    - [CareRecord\_Consultation](#carerecord_consultation)
-      - [Entity relations: CareRecord\_Consultation](#entity-relations%3A-carerecord_consultation)
-    - [CareRecord\_Diary](#carerecord_diary)
-      - [Entity relations: CareRecord\_Diary](#entity-relations%3A-carerecord_diary)
-    - [CareRecord\_Observation](#carerecord_observation)
-      - [Entity relations: CareRecord\_Observation](#entity-relations%3A-carerecord_observation)
-    - [CareRecord\_ObservationReferral](#carerecord_observationreferral)
-      - [Entity relations: CareRecord\_ObservationReferral](#entity-relations%3A-carerecord_observationreferral)
-    - [CareRecord\_Problem](#carerecord_problem)
-      - [Entity relations: CareRecord\_Problem](#entity-relations%3A-carerecord_problem)
-    - [Coding\_ClinicalCode](#coding_clinicalcode)
-    - [Coding\_DrugCode](#coding_drugcode)
-    - [Prescribing\_DrugRecord](#prescribing_drugrecord)
-      - [Entity relations: Prescribing\_DrugRecord](#entity-relations%3A-prescribing_drugrecord)
-    - [Prescribing\_IssueRecord](#prescribing_issuerecord)
-      - [Entity relations: Prescribing\_IssueRecord](#entity-relations%3A-prescribing_issuerecord)
+---
+title: EMIS source tables (v8.2)
+description: Every table and column in version 8.2 of the EMIS extract, the version in live use.
+sidebar:
+  label: Source tables (v8.2)
+  order: 2
+---
 
 ---
 
@@ -69,7 +34,7 @@
 | `Prescribing_DrugRecord` | All records of the current authorisation of a drug |
 | `Prescribing_IssueRecord` | All drugs which have been issued to patients by the appropriate clinician |
 
-[^ to top ^](#emis-source-specification-version-80)
+[^ to top ^](#_top)
 
 ---
 
@@ -500,7 +465,7 @@ erDiagram
 | `NumericRangeLow` | Low Range | 31 | CareRecord.Range.Minimum | decimal | 9 | 1 |
 | `NumericRangeHigh` | High Range | 31 | CareRecord.Range.Maximum | decimal | 9 | 1 |
 | `DocumentGuid` | Unique ID for associated attachment | {6BD67363-AB3D-4F85-8D23-136ED6B76DD6} | CareRecord.Document.DocumentGUID | uniqueidentifier | 38 | 1 |
-| `Qualifiers` | Free text limited to 8000 characters that shows qualifiying information for the observation | <qualifier><item><key codeId="0">Manufacturer</key><value>bexsero</value> | Carerecord.Observation.Qualifiers | varchar | 8000 | 1 |
+| `Qualifiers` | Free text limited to 8000 characters that shows qualifiying information for the observation | `<qualifier><item><key codeId="0">Manufacturer</key><value>bexsero</value>` | Carerecord.Observation.Qualifiers | varchar | 8000 | 1 |
 | `Abnormal` | Flag to indicate if the observation was recorded as abnormal | TRUE | carerecord.observation.Abnormal | Boolean | 1 | 0 |
 | `AbnormalReason` | Description of why the observation was recorded as abnormal | LO | Carerecord.Observation.AbnormalReason |  | 50 | 1 |
 | `Episode` | Indicates the epicodicity of the observation | First | Carerecord.Observation.Episodicity | varchar | 10 | 0 |

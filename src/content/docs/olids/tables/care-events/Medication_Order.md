@@ -103,13 +103,13 @@ erDiagram
 | [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
 | [Person](../people/Person.md) | FK | PERSON_ID | ID | |
 | [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
-| [Medication_Statement](Medication_Statement.md) | FK | MEDICATION_STATEMENT_ID | ID | |
+| [Medication_Statement](Medication_Statement.md) | FK | `MEDICATION_STATEMENT_ID` | ID | |
 | [Encounter](Encounter.md) | FK | ENCOUNTER_ID | ID | |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PUBLISHER_ORGANISATION_ID | ID |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | PROVIDER_ORGANISATION_ID | ID |
-| [Organisation](../organisations-and-staff/Organisation.md) | FK | AUTHOR_ORGANISATION_ID | ID |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PUBLISHER_ORGANISATION_ID` | ID |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `PROVIDER_ORGANISATION_ID` | ID |
+| [Organisation](../organisations-and-staff/Organisation.md) | FK | `AUTHOR_ORGANISATION_ID` | ID |
 | [Observation](Observation.md) | FK | OBSERVATION_ID | ID | |
-| [Allergy_Intolerance](Allergy_Intolerance.md) | FK | ALLERGY_INTOLERANCE_ID | ID | |
+| [Allergy_Intolerance](Allergy_Intolerance.md) | FK | `ALLERGY_INTOLERANCE_ID` | ID | |
 | [Diagnostic_Order](Diagnostic_Order.md) | FK | DIAGNOSTIC_ORDER_ID | ID | |
 | [Referral_Request](Referral_Request.md) | FK | REFERRAL_REQUEST_ID | ID | |
 

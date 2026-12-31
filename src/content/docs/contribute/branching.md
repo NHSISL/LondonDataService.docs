@@ -1,14 +1,9 @@
-# Git branching (code branching) method
-
-## Contents
-
-- [Git branching (code branching) method](#git-branching-(code-branching)-method)
-  - [Contents](#contents)
-  - [Code contribution](#code-contribution)
-  - [Forking and Branching Strategies](#forking-and-branching-strategies)
-  - [OneLondon Data Product Community of Practice Branching Strategy](#onelondon-data-product-community-of-practice-branching-strategy)
-  - [Workflow](#workflow)
-    - [Typical feature workflow](#typical-feature-workflow)
+---
+title: Branching
+description: How to use Git branches when you change this repository.
+sidebar:
+  order: 3
+---
 
 ## Code contribution
 

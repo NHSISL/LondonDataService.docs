@@ -94,11 +94,11 @@ erDiagram
 | [Patient](../people/Patient.md) | FK | PATIENT_ID | ID | |
 | [Encounter](Encounter.md) | FK | ENCOUNTER_ID | ID | |
 | [Practitioner](../organisations-and-staff/Practitioner.md) | FK | PRACTITIONER_ID | ID | |
-| [Observation](Observation.md) | FK | PARENT_OBSERVATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | PARENT_RESULT_MEASUREMENT_UNITS_SOURCE_CONCEPT_IDOBSERVATION_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | DIAGNOSTIC_ORDER_SOURCE_CONCEPT_ID | ID | |
-| [Concept](../codes/Concept.md) | FK | EPISODICITY_SOURCE_CONCEPT_ID | ID | |
+| [Observation](Observation.md) | FK | `PARENT_OBSERVATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `CLINICAL_EFFECTIVE_DATE_PRECISION_SOURCE_CONCEPT_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `PARENT_RESULT_MEASUREMENT_UNITS_SOURCE_CONCEPT_IDOBSERVATION_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `DIAGNOSTIC_ORDER_SOURCE_CONCEPT_ID` | ID | |
+| [Concept](../codes/Concept.md) | FK | `EPISODICITY_SOURCE_CONCEPT_ID` | ID | |
 | [Medication_Order](Medication_Order.md) | FK | ID | DIAGNOSTIC_ORDER_ID | |
 | [Medication_Statement](Medication_Statement.md) | FK | ID | DIAGNOSTIC_ORDER_ID | |
 | [Organisation]
